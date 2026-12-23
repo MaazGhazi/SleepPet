@@ -24,6 +24,10 @@ To try it without your watch, pick any Apple Watch simulator instead. No Apple I
 
 **See it grow right away:** scroll to the last page and tap **Try a night**. This uses a pretend pet and leaves yours alone. It only appears in builds run from Xcode.
 
+## See it without a Mac
+
+Every code push builds Dozy on GitHub's Mac and photographs it in the watch simulator. Open the **Actions** tab, choose the latest run and download **screenshots** at the bottom.
+
 ## If the pet isn't growing
 
 - Wear the watch to bed with sleep tracking turned on in the watch's Sleep settings.

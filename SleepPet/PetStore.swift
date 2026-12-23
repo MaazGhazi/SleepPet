@@ -28,6 +28,9 @@ final class PetStore {
         } else {
             pet = Pet(adopted: .now, calendar: .current)
         }
+        #if DEBUG
+        applyScreenshotSettings()
+        #endif
     }
 
     var shown: Pet { demoPet ?? pet }
@@ -117,6 +120,29 @@ final class PetStore {
         withAnimation { page = .pet }
         await celebrate()
     }
+
+    #if DEBUG
+    /// Tools/screenshots.sh uses these variables to open the app at a given age and screen.
+    private func applyScreenshotSettings() {
+        let environment = ProcessInfo.processInfo.environment
+        guard let count = environment["DOZY_DEMO_NIGHTS"].flatMap(Int.init) else { return }
+        let calendar = Calendar.current
+        var demo = Pet(adopted: .now, calendar: calendar)
+        for offset in 0..<count {
+            let day = calendar.date(byAdding: .day, value: offset, to: .now) ?? .now
+            let night = Night(asleep: 7.2 * 3600, deep: 1.1 * 3600, rem: 1.5 * 3600)
+            demo.record([SleepMath.plainKey(for: day, calendar: calendar): night])
+        }
+        demo.seenGrowth = demo.growth
+        demoNights = count
+        demoPet = demo
+        switch environment["DOZY_PAGE"] {
+        case "night": page = .night
+        case "settings": page = .settings
+        default: page = .pet
+        }
+    }
+    #endif
 
     func endDemo() {
         demoPet = nil
