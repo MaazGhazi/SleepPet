@@ -19,6 +19,7 @@ final class PetStore {
 
     @ObservationIgnored private var isRefreshing = false
     @ObservationIgnored private var demoNights = 0
+    private var demoAsleep = false
     private static let saveKey = "pet"
 
     init() {
@@ -41,8 +42,9 @@ final class PetStore {
     }
 
     var isBedtime: Bool {
+        if demoPet != nil { return demoAsleep }
         let hour = Calendar.current.component(.hour, from: .now)
-        return demoPet == nil && (hour >= 22 || hour < 6)
+        return hour >= 22 || hour < 6
     }
 
     var mood: PetMood { isBedtime ? .asleep : PetMood(lastNight: lastNight) }
@@ -126,26 +128,70 @@ final class PetStore {
     private func applyScreenshotSettings() {
         let environment = ProcessInfo.processInfo.environment
         guard let count = environment["DOZY_DEMO_NIGHTS"].flatMap(Int.init) else { return }
-        let calendar = Calendar.current
-        var demo = Pet(adopted: .now, calendar: calendar)
-        for offset in 0..<count {
-            let day = calendar.date(byAdding: .day, value: offset, to: .now) ?? .now
-            let night = Night(asleep: 7.2 * 3600, deep: 1.1 * 3600, rem: 1.5 * 3600)
-            demo.record([SleepMath.plainKey(for: day, calendar: calendar): night])
-        }
+        var demo = Pet(adopted: .now, calendar: .current)
+        addDemoNights(count, to: &demo)
         demo.seenGrowth = demo.growth
-        demoNights = count
         demoPet = demo
         switch environment["DOZY_PAGE"] {
         case "night": page = .night
         case "settings": page = .settings
         default: page = .pet
         }
+        if environment["DOZY_TOUR"] != nil { Task { await tour() } }
+    }
+
+    private func addDemoNights(_ count: Int, to demo: inout Pet) {
+        let calendar = Calendar.current
+        for _ in 0..<count {
+            let day = calendar.date(byAdding: .day, value: demoNights, to: .now) ?? .now
+            demoNights += 1
+            let night = Night(asleep: 7.2 * 3600, deep: 1.1 * 3600, rem: 1.5 * 3600)
+            demo.record([SleepMath.plainKey(for: day, calendar: calendar): night])
+        }
+    }
+
+    /// Plays the whole life of a pretend pet. Tools/walkthrough.sh films it.
+    private func tour() async {
+        var marks = ""
+        func mark(_ name: String) {
+            marks += "\(Date.now.timeIntervalSince1970) \(name)\n"
+            try? marks.write(to: .documentsDirectory.appending(path: "tour.txt"), atomically: true, encoding: .utf8)
+        }
+        func hold(_ seconds: Double) async { try? await Task.sleep(for: .seconds(seconds)) }
+
+        await hold(2)
+        mark("start")
+        await hold(4)
+        for (name, nights) in [("night1", 1), ("night2", 1), ("kid", 4), ("teen", 8), ("grown", 14)] {
+            mark("sleep-\(name)")
+            withAnimation { demoAsleep = true }
+            await hold(3)
+            mark("wake-\(name)")
+            guard var demo = demoPet else { return }
+            addDemoNights(nights, to: &demo)
+            withAnimation {
+                demoAsleep = false
+                demoPet = demo
+            }
+            await celebrate()
+            await hold(1)
+        }
+        mark("night-page")
+        withAnimation { page = .night }
+        await hold(5)
+        mark("settings-page")
+        withAnimation { page = .settings }
+        await hold(5)
+        mark("finish")
+        withAnimation { page = .pet }
+        await hold(4)
+        mark("end")
     }
     #endif
 
     func endDemo() {
         demoPet = nil
+        demoAsleep = false
         demoNights = 0
         gained = nil
     }

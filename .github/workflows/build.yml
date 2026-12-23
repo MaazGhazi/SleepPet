@@ -34,6 +34,8 @@ jobs:
             CODE_SIGN_IDENTITY=-
       - name: Take screenshots
         run: Tools/screenshots.sh "build/Build/Products/Debug-watchsimulator/Dozy Watch App.app" screenshots
+      - name: Film walkthrough
+        run: Tools/walkthrough.sh "build/Build/Products/Debug-watchsimulator/Dozy Watch App.app" screenshots/walkthrough
       - uses: actions/upload-artifact@v4
         if: always()
         with:
