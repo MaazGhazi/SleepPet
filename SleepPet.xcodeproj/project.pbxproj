@@ -1,0 +1,489 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		11852E16F5A35BBE809C940F /* Dozy Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 84FE3C585EFACFCC6D528DE2 /* Dozy Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		13BE41A8979F066ED8075E5F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FC07D584C5926824D89F58E8 /* Assets.xcassets */; };
+		48FC653B20080180554C5FBA /* SettingsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD27FF20CE0C89CB41A54E2 /* SettingsPage.swift */; };
+		59FCB6F23C935DD894A2D6E0 /* SleepReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06ABF5E028DED59B8A4D140 /* SleepReader.swift */; };
+		65372CB8894684E4AA410AA7 /* PetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E24517497C33E50CD649206 /* PetView.swift */; };
+		65DA12EE6768A5566197243A /* PetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FB09EBFE58EC5A5F4EBA3C6 /* PetStore.swift */; };
+		718B02E7D7FDF16B06FA8D3D /* Pet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 487922F6FFBBDD6EB34A0879 /* Pet.swift */; };
+		80674522B9DB595002DBBFE2 /* SleepPetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D6F05D5E2ECFFD03B70611 /* SleepPetApp.swift */; };
+		8338D7443873AC454B57341A /* PetArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F2B497D1527BD7F08EFA3A0 /* PetArt.swift */; };
+		87B8DB63C621AAA620CC5F56 /* Sleep.swift in Sources */ = {isa = PBXBuildFile; fileRef = F16AD8280543E0AFC141FFFB /* Sleep.swift */; };
+		C26613901C77D05A0DCFBB64 /* PetPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E18C9EAE8DE063A40D63C8 /* PetPage.swift */; };
+		E817E415E9F3D8C741E3D853 /* NightPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA3AA51C43939FE36CBF6A03 /* NightPage.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E04FA6EB5136C295859392FD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2366D9240B5F89F63926ECC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3F2B1CD4A5E7024D17EE3F76;
+			remoteInfo = "Dozy Watch App";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E64825F43BB5653D3783385B /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				11852E16F5A35BBE809C940F /* Dozy Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		03D6F05D5E2ECFFD03B70611 /* SleepPetApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SleepPetApp.swift; sourceTree = "<group>"; };
+		05E18C9EAE8DE063A40D63C8 /* PetPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetPage.swift; sourceTree = "<group>"; };
+		487922F6FFBBDD6EB34A0879 /* Pet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Pet.swift; sourceTree = "<group>"; };
+		6E24517497C33E50CD649206 /* PetView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetView.swift; sourceTree = "<group>"; };
+		6F2B497D1527BD7F08EFA3A0 /* PetArt.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetArt.swift; sourceTree = "<group>"; };
+		78BCD37E53B0CBFF89E3108F /* SleepPet.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SleepPet.entitlements; sourceTree = "<group>"; };
+		7FB09EBFE58EC5A5F4EBA3C6 /* PetStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetStore.swift; sourceTree = "<group>"; };
+		84FE3C585EFACFCC6D528DE2 /* Dozy Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Dozy Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA3AA51C43939FE36CBF6A03 /* NightPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NightPage.swift; sourceTree = "<group>"; };
+		DAD27FF20CE0C89CB41A54E2 /* SettingsPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsPage.swift; sourceTree = "<group>"; };
+		DF0B30EF02AC65D44CEA8682 /* Dozy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dozy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E06ABF5E028DED59B8A4D140 /* SleepReader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SleepReader.swift; sourceTree = "<group>"; };
+		F16AD8280543E0AFC141FFFB /* Sleep.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Sleep.swift; sourceTree = "<group>"; };
+		FC07D584C5926824D89F58E8 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4D45714F8041EABA196B5B95 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		197D0E0C00676BA1C966B651 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				487922F6FFBBDD6EB34A0879 /* Pet.swift */,
+				6F2B497D1527BD7F08EFA3A0 /* PetArt.swift */,
+				F16AD8280543E0AFC141FFFB /* Sleep.swift */,
+			);
+			name = Core;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		526D93B2C88283900CFDEF2E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				DA3AA51C43939FE36CBF6A03 /* NightPage.swift */,
+				05E18C9EAE8DE063A40D63C8 /* PetPage.swift */,
+				6E24517497C33E50CD649206 /* PetView.swift */,
+				DAD27FF20CE0C89CB41A54E2 /* SettingsPage.swift */,
+			);
+			name = Views;
+			path = Views;
+			sourceTree = "<group>";
+		};
+		561586363DD3DDD778EBDB59 /* watchOS */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = watchOS;
+			sourceTree = "<group>";
+		};
+		780C373785090D4A4C53C228 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				561586363DD3DDD778EBDB59 /* watchOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		8457D4BEF0FAAA7F39B7DF69 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				84FE3C585EFACFCC6D528DE2 /* Dozy Watch App.app */,
+				DF0B30EF02AC65D44CEA8682 /* Dozy.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B98DAD9B992156A14F7C18EE = {
+			isa = PBXGroup;
+			children = (
+				8457D4BEF0FAAA7F39B7DF69 /* Products */,
+				780C373785090D4A4C53C228 /* Frameworks */,
+				E9AB61E4C08A42BDD5ED802E /* SleepPet */,
+			);
+			sourceTree = "<group>";
+		};
+		E9AB61E4C08A42BDD5ED802E /* SleepPet */ = {
+			isa = PBXGroup;
+			children = (
+				FC07D584C5926824D89F58E8 /* Assets.xcassets */,
+				197D0E0C00676BA1C966B651 /* Core */,
+				7FB09EBFE58EC5A5F4EBA3C6 /* PetStore.swift */,
+				78BCD37E53B0CBFF89E3108F /* SleepPet.entitlements */,
+				03D6F05D5E2ECFFD03B70611 /* SleepPetApp.swift */,
+				E06ABF5E028DED59B8A4D140 /* SleepReader.swift */,
+				526D93B2C88283900CFDEF2E /* Views */,
+			);
+			name = SleepPet;
+			path = SleepPet;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3F2B1CD4A5E7024D17EE3F76 /* Dozy Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FFEFF3139B3178B32DD0A5BA /* Build configuration list for PBXNativeTarget "Dozy Watch App" */;
+			buildPhases = (
+				F1BA0B14E2844B6C6F310EC5 /* Sources */,
+				4D45714F8041EABA196B5B95 /* Frameworks */,
+				BEEB1929E0034F0BD0F34A2A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Dozy Watch App";
+			productName = "Dozy Watch App";
+			productReference = 84FE3C585EFACFCC6D528DE2 /* Dozy Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		563110437EC1D626879F562E /* Dozy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5695DB5C74A8219C168F91EC /* Build configuration list for PBXNativeTarget "Dozy" */;
+			buildPhases = (
+				E64825F43BB5653D3783385B /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BC041913BB600E38FDA9DB9F /* PBXTargetDependency */,
+			);
+			name = Dozy;
+			productName = Dozy;
+			productReference = DF0B30EF02AC65D44CEA8682 /* Dozy.app */;
+			productType = "com.apple.product-type.application.watchapp2-container";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F2366D9240B5F89F63926ECC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = A8D1219BEB4190783F7B6ACC /* Build configuration list for PBXProject "SleepPet" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B98DAD9B992156A14F7C18EE;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 8457D4BEF0FAAA7F39B7DF69 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3F2B1CD4A5E7024D17EE3F76 /* Dozy Watch App */,
+				563110437EC1D626879F562E /* Dozy */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BEEB1929E0034F0BD0F34A2A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				13BE41A8979F066ED8075E5F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F1BA0B14E2844B6C6F310EC5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				718B02E7D7FDF16B06FA8D3D /* Pet.swift in Sources */,
+				8338D7443873AC454B57341A /* PetArt.swift in Sources */,
+				87B8DB63C621AAA620CC5F56 /* Sleep.swift in Sources */,
+				65DA12EE6768A5566197243A /* PetStore.swift in Sources */,
+				80674522B9DB595002DBBFE2 /* SleepPetApp.swift in Sources */,
+				59FCB6F23C935DD894A2D6E0 /* SleepReader.swift in Sources */,
+				E817E415E9F3D8C741E3D853 /* NightPage.swift in Sources */,
+				C26613901C77D05A0DCFBB64 /* PetPage.swift in Sources */,
+				65372CB8894684E4AA410AA7 /* PetView.swift in Sources */,
+				48FC653B20080180554C5FBA /* SettingsPage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BC041913BB600E38FDA9DB9F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Dozy Watch App";
+			target = 3F2B1CD4A5E7024D17EE3F76 /* Dozy Watch App */;
+			targetProxy = E04FA6EB5136C295859392FD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0A5FE6F7D4180F4C10E50290 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Dozy;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		10281575FA29F2E5BF23A5DC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.dozysleeppet.k7q2x;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D23D509539DCE32339DC1E93 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SleepPet/SleepPet.entitlements;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your pet grows from the sleep your watch records. Your sleep data stays on your watch.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.dozysleeppet.k7q2x.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		D6D0A35F5FDAA3AF969DA6BB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SleepPet/SleepPet.entitlements;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your pet grows from the sleep your watch records. Your sleep data stays on your watch.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.dozysleeppet.k7q2x.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		F61E538B6C49980E8E3894A0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.dozysleeppet.k7q2x;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F9B321C36F54CBF9068E4E08 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Dozy;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5695DB5C74A8219C168F91EC /* Build configuration list for PBXNativeTarget "Dozy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10281575FA29F2E5BF23A5DC /* Release */,
+				F61E538B6C49980E8E3894A0 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A8D1219BEB4190783F7B6ACC /* Build configuration list for PBXProject "SleepPet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A5FE6F7D4180F4C10E50290 /* Debug */,
+				F9B321C36F54CBF9068E4E08 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FFEFF3139B3178B32DD0A5BA /* Build configuration list for PBXNativeTarget "Dozy Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6D0A35F5FDAA3AF969DA6BB /* Release */,
+				D23D509539DCE32339DC1E93 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F2366D9240B5F89F63926ECC /* Project object */;
+}

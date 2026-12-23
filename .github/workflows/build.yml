@@ -1,0 +1,33 @@
+name: Build
+
+on:
+  push:
+    paths-ignore: ["**.md", "**.png"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push replaces a build still in progress, to save Mac minutes.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check growth rules
+        run: |
+          swiftc SleepPet/Core/*.swift Tools/checks/main.swift -o "$RUNNER_TEMP/checks"
+          "$RUNNER_TEMP/checks"
+      - name: Build watch app
+        run: |
+          xcodebuild -version
+          xcodebuild build \
+            -project SleepPet.xcodeproj \
+            -scheme "Dozy Watch App" \
+            -destination "generic/platform=watchOS Simulator" \
+            CODE_SIGNING_ALLOWED=NO

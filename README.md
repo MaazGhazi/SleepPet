@@ -1,1 +1,40 @@
-# SleepPet
+# Dozy: a watch pet that grows while you sleep
+
+Your Apple Watch already records your sleep. Dozy reads it and turns each night into growth.
+
+- **Growth:** up to 100 points a night. Reaching your sleep goal gives most of it; deep and REM sleep give the rest.
+- **Stages:** Egg, Baby, Kid, Teen, Grown-up. At about 85 points a night it hatches on night 2 and is grown up around night 30.
+- **Kind by design:** a bad night means less growth. The pet never shrinks, gets sick or dies.
+- **Private:** sleep is read on the watch and never sent anywhere.
+
+## Run it on your watch
+
+You need a Mac with Xcode (one that supports your watchOS version), your iPhone, its cable, and your watch (watchOS 10 or later).
+
+1. Unzip the folder on the Mac and open `SleepPet.xcodeproj`.
+2. In Xcode's settings, open the accounts section and sign in with your Apple ID.
+3. Click the blue SleepPet icon, then **Signing & Capabilities**. Choose your team for **both** targets, "Dozy Watch App" and "Dozy".
+4. Connect the iPhone by cable, unlock both devices and tap Trust. Turn on **Settings > Privacy & Security > Developer Mode** on the iPhone and the watch. Each one restarts.
+5. At the top of the window choose the **Dozy Watch App** scheme and your watch, then press Run. The first install can take several minutes.
+6. On the watch, allow Dozy to read Sleep.
+
+With a free Apple ID the app stops opening after 7 days until you run it from Xcode again. It is also unconfirmed whether free accounts may use Health data on the watch. If step 3 shows a red error mentioning HealthKit, you need the paid Apple Developer Program for real sleep data; the simulator still works.
+
+To try it without your watch, pick any Apple Watch simulator instead. No Apple ID is needed.
+
+**See it grow right away:** scroll to the last page and tap **Try a night**. This uses a pretend pet and leaves yours alone. It only appears in builds run from Xcode.
+
+## If the pet isn't growing
+
+- Wear the watch to bed with sleep tracking turned on in the watch's Sleep settings.
+- On the iPhone, open Health, tap your profile picture, then Apps, then Dozy, and check that Sleep is on. Apple doesn't tell apps when this is off.
+- Open Dozy at least once a week. The watch only keeps recent sleep data.
+- Deleting the app deletes the pet. There is no backup yet.
+
+## Code
+
+- `SleepPet/Core`: growth rules and the pet's drawing, with no Apple-only code
+- `SleepPet/SleepReader.swift`: reads sleep from Apple Health
+- `SleepPet/PetStore.swift`: saves the pet and triggers the morning growth
+- `SleepPet/Views`: the three screens
+- `Tools/checks`: tests for the growth rules, run with `swiftc SleepPet/Core/*.swift Tools/checks/main.swift -o /tmp/checks && /tmp/checks`
