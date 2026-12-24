@@ -1,4 +1,5 @@
 import Foundation
+import os
 import WatchConnectivity
 
 /// Copies the saved pet from the watch to the user's own iPhone. Nothing goes through a server.
@@ -6,6 +7,7 @@ import WatchConnectivity
 @MainActor
 final class PetSync: NSObject {
     private static let key = "pet"
+    nonisolated private static let log = Logger(subsystem: "com.dozysleeppet", category: "sync")
     private var latest: Data?
     private var onReceive: ((Data) -> Void)?
 
@@ -24,7 +26,12 @@ final class PetSync: NSObject {
     private func push() {
         guard let latest, WCSession.default.activationState == .activated else { return }
         // Fails while the iPhone app isn't installed; it's sent again the next time Dozy opens.
-        try? WCSession.default.updateApplicationContext([Self.key: latest])
+        do {
+            try WCSession.default.updateApplicationContext([Self.key: latest])
+            Self.log.notice("Sent \(latest.count) bytes")
+        } catch {
+            Self.log.error("Not sent: \(error.localizedDescription, privacy: .public)")
+        }
     }
 
     private func receive(_ data: Data?) {
@@ -36,6 +43,7 @@ extension PetSync: WCSessionDelegate {
     nonisolated func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState,
                              error: Error?) {
         let data = session.receivedApplicationContext["pet"] as? Data
+        Self.log.notice("Activated: \(state.rawValue), error: \(error?.localizedDescription ?? "none", privacy: .public)")
         Task { @MainActor in
             push()
             receive(data)
@@ -44,6 +52,7 @@ extension PetSync: WCSessionDelegate {
 
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext context: [String: Any]) {
         let data = context["pet"] as? Data
+        Self.log.notice("Received \(data?.count ?? 0) bytes")
         Task { @MainActor in receive(data) }
     }
 

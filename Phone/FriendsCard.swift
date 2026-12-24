@@ -29,7 +29,7 @@ struct FriendsCard: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("See whose pet grows most each week. Dozy shares your Game Center name and weekly points, never your sleep times.")
             Button { store.join() } label: {
-                Text("Join with Game Center").bold().frame(maxWidth: .infinity, minHeight: 34)
+                Text("Join with Game Center").bold().foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 34)
             }
             .buttonStyle(.borderedProminent)
             .buttonBorderShape(.capsule)

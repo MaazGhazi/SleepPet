@@ -30,9 +30,19 @@ struct HomeView: View {
                 .containerRelativeFrame(.vertical)
             }
         }
+        .defaultScrollAnchor(startsAtEnd ? .bottom : .top)
         .foregroundStyle(Cozy.ink)
         .frame(maxWidth: .infinity)
         .background(Cozy.paper.ignoresSafeArea())
+    }
+
+    /// Tools/phone.py uses this to photograph the end of the page.
+    private var startsAtEnd: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["DOZY_SCROLL_TO_END"] != nil
+        #else
+        false
+        #endif
     }
 }
 

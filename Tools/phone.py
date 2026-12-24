@@ -58,7 +58,22 @@ def synced_nights(phone):
     return len(json.loads(pet)["nights"]) if pet else None
 
 
+def wait_until_connected():
+    state = ""
+    for _ in range(40):
+        pairs = json.loads(simctl("list", "pairs", "-j"))["pairs"].values()
+        state = next(p["state"] for p in pairs if p["watch"]["udid"] == watch and p["phone"]["udid"] == phone)
+        if "connected" in state and "disconnected" not in state:
+            break
+        time.sleep(3)
+    print(f"Simulator pair is {state}")
+
+
 phone, watch = find_pair()
+pair_id = next(k for k, p in json.loads(simctl("list", "pairs", "-j"))["pairs"].items()
+               if p["watch"]["udid"] == watch and p["phone"]["udid"] == phone)
+print(simctl("list", "pairs"))
+subprocess.run(["xcrun", "simctl", "pair_activate", pair_id])  # complains if it's already active
 for device in (phone, watch):
     simctl("bootstatus", device, "-b")
 simctl("install", phone, PHONE_APP)
@@ -70,20 +85,33 @@ photo(phone, "1-week")
 launch(phone, PHONE_APP, DOZY_SAMPLE_NIGHTS=20, DOZY_SAMPLE_FRIENDS=1)
 time.sleep(6)
 photo(phone, "1-friends")
+launch(phone, PHONE_APP, DOZY_SAMPLE_NIGHTS=20, DOZY_SCROLL_TO_END=1)
+time.sleep(6)
+photo(phone, "1-history")
+
+wait_until_connected()
 launch(phone, PHONE_APP)
 time.sleep(6)
 photo(phone, "2-waiting")
 
-launch(watch, WATCH_APP, DOZY_SEED_NIGHTS=SEEDED)
 nights = None
-for _ in range(30):
-    nights = synced_nights(phone)
+for attempt in range(3):  # Dozy sends its pet every time it opens
+    launch(watch, WATCH_APP, DOZY_SEED_NIGHTS=SEEDED)
+    for _ in range(15):
+        nights = synced_nights(phone)
+        if nights:
+            break
+        time.sleep(3)
     if nights:
         break
-    time.sleep(3)
+    print(f"Nothing arrived on attempt {attempt + 1}")
 time.sleep(2)
 photo(phone, "3-synced")
 photo(watch, "4-watch")
+for name, device in (("watch", watch), ("phone", phone)):
+    print(f"--- {name} sync log")
+    print(simctl("spawn", device, "log", "show", "--last", "10m", "--style", "compact",
+                 "--predicate", 'subsystem == "com.dozysleeppet"'))
 simctl("shutdown", watch)
 simctl("shutdown", phone)
 if nights != SEEDED - 1:
