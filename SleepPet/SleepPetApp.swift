@@ -8,9 +8,9 @@ struct SleepPetApp: App {
     var body: some Scene {
         WindowGroup {
             TabView(selection: $store.page) {
-                PetPage(store: store).containerBackground(Cozy.paper, for: .tabView).tag(PetStore.Page.pet)
-                NightPage(store: store).containerBackground(Cozy.paper, for: .tabView).tag(PetStore.Page.night)
-                SettingsPage(store: store).containerBackground(Cozy.paper, for: .tabView).tag(PetStore.Page.settings)
+                PetPage(store: store).containerBackground(Cozy.backdrop, for: .tabView).tag(PetStore.Page.pet)
+                NightPage(store: store).containerBackground(Cozy.backdrop, for: .tabView).tag(PetStore.Page.night)
+                SettingsPage(store: store).containerBackground(Cozy.backdrop, for: .tabView).tag(PetStore.Page.settings)
             }
             .tabViewStyle(.verticalPage)
             .background(Cozy.paper.ignoresSafeArea())
