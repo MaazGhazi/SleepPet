@@ -17,23 +17,34 @@ struct ArtShape {
 }
 
 enum PetArt {
-    static let fur: UInt32 = 0xA99BF5, furDark: UInt32 = 0x8573DE, belly: UInt32 = 0xDDD6FF
-    static let ink: UInt32 = 0x2A2050, cheek: UInt32 = 0xFF9EC4, gold: UInt32 = 0xFFD66B
-    static let cap: UInt32 = 0x3F7FD6, white: UInt32 = 0xFFFFFF
+    static let fur: UInt32 = 0xB8ADD0, furDark: UInt32 = 0xA396BE, belly: UInt32 = 0xFFF0D8
+    static let ink: UInt32 = 0x2A2050, cheek: UInt32 = 0xE8B5BD, gold: UInt32 = 0xE2C68D
+    static let cap: UInt32 = 0x9B9FC2, white: UInt32 = 0xFFFFFF
 
     static func shapes(stage: PetStage, mood: PetMood, progress: Double) -> [ArtShape] {
-        if stage == .egg { return egg(cracked: progress >= 0.5) }
+        if stage == .baby {
+            var baby = [oval(50, 89, 32, 3, 0xDED4CD)]
+            // Soft drooping ears frame the face.
+            baby += [oval(20, 43, 12, 25, furDark), oval(80, 43, 12, 25, furDark),
+                     oval(20, 43, 8, 21, fur), oval(80, 43, 8, 21, fur),
+                     oval(20, 47, 4, 13, 0xE8C1C2), oval(80, 47, 4, 13, 0xE8C1C2),
+                     oval(50, 60, 33, 29, furDark), oval(50, 57, 34, 30, fur),
+                     oval(50, 64, 25, 19, belly)]
+            baby += face(55, mood == .waiting ? .happy : mood)
+            baby += [oval(35, 83, 8, 6, fur), oval(65, 83, 8, 6, fur)]
+            return baby
+        }
 
         // Older pets are taller, with a relatively smaller head.
-        let headY = [0, 58, 45, 40, 38][stage.rawValue].asDouble
-        let headR = [0, 27, 26, 25, 25][stage.rawValue].asDouble
+        let headY = [58, 45, 40, 38][stage.rawValue].asDouble
+        let headR = [27, 26, 25, 25][stage.rawValue].asDouble
         var art: [ArtShape] = []
 
         if stage == .grown {
             for (x, y, r) in [(12.0, 24.0, 5.0), (88, 34, 4), (91, 62, 3), (9, 55, 3)] { art.append(star(x, y, r)) }
         }
         if stage.rawValue >= PetStage.kid.rawValue {
-            let bodyY = 74.0, rx = [0, 0, 17, 20, 23][stage.rawValue].asDouble
+            let bodyY = 74.0, rx = [0, 17, 20, 23][stage.rawValue].asDouble
             art.append(curve([.move(50 + rx - 4, 84), .quad(50 + rx + 17, 86, 50 + rx + 11, 66)], furDark, 7))
             art.append(oval(50 - rx * 0.55, 92, 8, 4.5, furDark))
             art.append(oval(50 + rx * 0.55, 92, 8, 4.5, furDark))
@@ -60,20 +71,6 @@ enum PetArt {
     }
 
     // MARK: Parts
-
-    private static func egg(cracked: Bool) -> [ArtShape] {
-        var art = [
-            ArtShape(form: .path([.move(50, 16), .quad(78, 22, 78, 60), .quad(77, 90, 50, 90),
-                                  .quad(23, 90, 22, 60), .quad(22, 22, 50, 16), .close]), fill: belly),
-            oval(36, 48, 5, 6, fur), oval(63, 38, 4, 5, fur), oval(66, 70, 6, 6, fur), oval(40, 76, 4, 4, fur),
-            ArtShape(form: .ellipse(cx: 42, cy: 31, rx: 5, ry: 7), fill: white, opacity: 0.7),
-        ]
-        if cracked {
-            art.append(curve([.move(23, 56), .line(33, 61), .line(41, 53), .line(50, 62),
-                              .line(58, 54), .line(67, 61), .line(77, 55)], ink, 2))
-        }
-        return art
-    }
 
     private static func face(_ y: Double, _ mood: PetMood) -> [ArtShape] {
         var art = [oval(32, y + 7, 4, 2.6, cheek), oval(68, y + 7, 4, 2.6, cheek)]

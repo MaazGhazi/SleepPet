@@ -1,56 +1,87 @@
 import SwiftUI
+import WatchKit
+
+enum Cozy {
+    static let paper = Color(hex: 0xEEE6DC)
+    static let ink = Color(hex: 0x42334C)
+    static let plum = Color(hex: 0x655871)
+    static let lilac = Color(hex: 0xDDD4E5)
+}
 
 struct PetPage: View {
     var store: PetStore
-    @State private var breathing = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var cuddles = 0
+    @State private var reacting = false
+    @Environment(\.accessibilityReduceMotion) private var reduced
 
     var body: some View {
-        let growth = store.shown.seenGrowth
-        let stage = PetStage(growth: growth)
-        let progress = stage.progress(growth: growth)
-
-        VStack(spacing: 4) {
-            PetView(stage: stage, mood: store.mood, progress: progress)
-                .id(stage)
-                .transition(.scale.combined(with: .opacity))
-                .scaleEffect(0.82 + 0.18 * progress, anchor: .bottom)
-                .scaleEffect(x: 1, y: breathing ? 1.03 : 1, anchor: .bottom)
-                .overlay(alignment: .topTrailing) {
-                    if store.mood == .asleep {
-                        Image(systemName: "zzz").foregroundStyle(.secondary)
+        let stage = PetStage(growth: store.shown.seenGrowth)
+        let progress = stage.progress(growth: store.shown.seenGrowth)
+        let asleep = store.tucked
+        VStack(spacing: 2) {
+            Text(store.shown.name)
+                .font(.system(.subheadline, design: .rounded).weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
+            Button {
+                cuddles += 1
+                reacting = true
+                WKInterfaceDevice.current().play(.click)
+            } label: {
+                ZStack {
+                    PetView(stage: stage, mood: asleep ? .asleep : reacting || store.gained != nil ? .radiant : store.mood, progress: progress)
+                        .scaleEffect(stage == .baby ? 1.24 : 1.12)
+                        .rotationEffect(.degrees(reacting && !reduced ? (cuddles.isMultiple(of: 2) ? -3 : 3) : 0))
+                        .offset(y: reacting && !reduced ? -2 : 0)
+                        .phaseAnimator([false, true]) { pet, inhale in
+                            pet.scaleEffect(x: 1, y: inhale && !reduced ? 1.018 : 1, anchor: .bottom)
+                        } animation: { _ in .easeInOut(duration: 3.0) }
+                    if asleep {
+                        GeometryReader { g in
+                            let h = g.size.height
+                            ZStack(alignment: .top) {
+                                Capsule().fill(Color(hex: 0x9E91D7))
+                                Capsule().fill(Cozy.lilac).frame(height: 7)
+                                Image(systemName: "moon.fill").font(.caption2).foregroundStyle(Cozy.paper).padding(.top, 8)
+                            }
+                            .frame(width: h * 1.1, height: h * 0.31)
+                            .position(x: g.size.width / 2, y: h * 0.85)
+                        }
+                        .transition(reduced ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                    }
+                    if reacting || asleep || store.gained != nil {
+                        Image(systemName: reacting ? "heart.fill" : asleep ? "zzz" : "sparkles")
+                            .foregroundStyle(reacting ? Color(hex: 0xB97384) : Cozy.plum)
+                            .id(cuddles)
+                            .transition(reduced ? .opacity : .scale.combined(with: .opacity))
+                            .offset(x: 45, y: -22)
                     }
                 }
-                .accessibilityElement()
-                .accessibilityLabel("\(store.shown.name), \(stage.title)")
-
-            Text(message(stage: stage))
-                .font(.footnote)
-                .multilineTextAlignment(.center)
-                .lineLimit(3)
-                .minimumScaleFactor(0.8)
-
-            ProgressView(value: progress)
-                .tint(Color(hex: PetArt.fur))
-                .accessibilityLabel("Growth to next stage")
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Pet \(store.shown.name)")
+            .accessibilityValue(asleep ? "Asleep" : stage.title)
+            .animation(reduced ? nil : .spring(duration: 0.65, bounce: 0.12), value: reacting)
+            .task(id: cuddles) {
+                guard reacting else { return }
+                do { try await Task.sleep(for: .seconds(1.4)) } catch { return }
+                reacting = false
+            }
+            Text(reacting ? (asleep ? "Sleepy snuggles" : "That feels lovely") :
+                    asleep ? "Sweet dreams" : store.gained.map { "+\($0) growth" } ??
+                    (store.demoPet != nil ? "Demo · Tap to pet" : "Tap to pet"))
+                .font(.caption).foregroundStyle(Cozy.plum).lineLimit(1)
+            Button {
+                reacting = false
+                withAnimation(reduced ? nil : .easeInOut(duration: 0.4)) { store.toggleBlanket() }
+                WKInterfaceDevice.current().play(.click)
+            } label: {
+                Label(asleep ? "Wake up" : "Tuck in", systemImage: asleep ? "sun.max.fill" : "moon.fill")
+                    .font(.subheadline.weight(.medium)).frame(maxWidth: .infinity, minHeight: 40)
+                    .background(Cozy.lilac, in: Capsule())
+            }
+            .buttonStyle(.plain).padding(.horizontal, 22)
         }
-        .padding(.horizontal, 6)
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 2).repeatForever(autoreverses: true)) { breathing = true }
-        }
-    }
-
-    private func message(stage: PetStage) -> String {
-        let name = store.shown.name
-        if let gained = store.gained { return "\(name) grew +\(gained) while you slept!" }
-        if let problem = store.problem { return problem }
-        switch store.mood {
-        case .asleep: return "Shh, \(name) is growing. Sleep well."
-        case .waiting: return "Wear your watch to bed and \(name) will grow."
-        case .radiant: return stage == .egg ? "Something is moving in there…" : "\(name) feels amazing!"
-        case .happy: return stage == .egg ? "The egg feels warm." : "\(name) slept well."
-        case .drowsy: return stage == .egg ? "The egg is resting." : "\(name) is taking it easy today."
-        }
+        .foregroundStyle(Cozy.ink)
+        .padding(.bottom, 4)
     }
 }

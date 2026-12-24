@@ -25,8 +25,8 @@ photograph() { # <folder> <simulator id>
   }
   shot 0-warmup 0 pet # the first launch is slow, so its picture is thrown away
   rm "$folder/0-warmup.png"
-  shot 1-egg 0 pet
-  shot 2-egg-cracked 1 pet
+  shot 1-newborn 0 pet
+  shot 2-first-night 1 pet
   shot 3-baby 3 pet
   shot 4-kid 10 pet
   shot 5-teen 20 pet

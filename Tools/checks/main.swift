@@ -31,7 +31,7 @@ partial.record(["2026-03-04": Night(asleep: 7200, deep: 0, rem: 0)]); let early 
 check(early == 25 && partial.growth == 100, "partial night tops up by morning")
 let round = try JSONDecoder().decode(Pet.self, from: JSONEncoder().encode(pet))
 check(round.growth == pet.growth && round.nights == pet.nights, "saving and loading keeps the pet")
-check(PetStage(growth: 99) == .egg && PetStage(growth: 100) == .baby && PetStage(growth: 99999) == .grown, "stage thresholds")
+check(PetStage(growth: 0) == .baby && PetStage(growth: 499) == .baby && PetStage(growth: 500) == .kid && PetStage(growth: 99999) == .grown, "stage thresholds")
 check(PetMood(lastNight: nil) == .waiting, "no data means waiting")
 var g = 0, line: [String] = []
 for night in 1...40 { let b = PetStage(growth: g); g += 85; let a = PetStage(growth: g); if a != b { line.append("\(a.title): night \(night)") } }
@@ -57,7 +57,7 @@ func svg(_ s: ArtShape) -> String {
 func pic(_ st: PetStage, _ m: PetMood, _ p: Double) -> String { "<svg viewBox=\"0 0 100 100\">" + PetArt.shapes(stage: st, mood: m, progress: p).map(svg).joined() + "</svg>" }
 if CommandLine.arguments.count > 1 {
     let out = URL(fileURLWithPath: CommandLine.arguments[1])
-    let row1 = pic(.egg, .waiting, 0) + pic(.egg, .happy, 0.8) + pic(.baby, .happy, 0) + pic(.kid, .happy, 0) + pic(.teen, .happy, 0) + pic(.grown, .happy, 0)
+    let row1 = pic(.baby, .waiting, 0) + pic(.baby, .radiant, 0.8) + pic(.baby, .happy, 0) + pic(.kid, .happy, 0) + pic(.teen, .happy, 0) + pic(.grown, .happy, 0)
     let row2 = pic(.baby, .asleep, 0) + pic(.kid, .radiant, 0) + pic(.kid, .drowsy, 0) + pic(.teen, .asleep, 0) + pic(.grown, .radiant, 0) + pic(.grown, .drowsy, 0)
     try "<body style=\"margin:0;background:#000;width:1200px\"><style>svg{width:200px;height:200px}</style>\(row1)\(row2)".write(to: out.appendingPathComponent("sheet.html"), atomically: true, encoding: .utf8)
     try "<body style=\"margin:0;background:linear-gradient(#1B1648,#4A3AA0);width:1024px;height:1024px;overflow:hidden\"><style>svg{width:1200px;height:1200px;margin:-150px -88px}</style>\(pic(.baby, .asleep, 0))".write(to: out.appendingPathComponent("icon.html"), atomically: true, encoding: .utf8)

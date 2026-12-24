@@ -47,7 +47,16 @@ final class PetStore {
         return hour >= 22 || hour < 6
     }
 
-    var mood: PetMood { isBedtime ? .asleep : PetMood(lastNight: lastNight) }
+    var tucked: Bool { demoPet != nil ? demoAsleep : (pet.tuckedUntil ?? .distantPast) > .now }
+
+    func toggleBlanket() {
+        if demoPet != nil { demoAsleep.toggle(); return }
+        pet.tuckedUntil = tucked ? nil : Calendar.current.nextDate(after: .now,
+            matching: DateComponents(hour: 6, minute: 0), matchingPolicy: .nextTime)
+        save()
+    }
+
+    var mood: PetMood { tucked ? .asleep : PetMood(lastNight: lastNight) }
 
     func rename(_ name: String) {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -62,6 +71,7 @@ final class PetStore {
     }
 
     func refresh() async {
+        if let end = pet.tuckedUntil, end <= .now { pet.tuckedUntil = nil; save() }
         guard !isRefreshing, demoPet == nil else { return }
         isRefreshing = true
         defer { isRefreshing = false }
@@ -118,6 +128,7 @@ final class PetStore {
         let hours = Double.random(in: 5.5...8.5)
         let night = Night(asleep: hours * 3600, deep: hours * 3600 * 0.15, rem: hours * 3600 * 0.22)
         demo.record([SleepMath.plainKey(for: day, calendar: calendar): night])
+        demoAsleep = false
         demoPet = demo
         withAnimation { page = .pet }
         await celebrate()
@@ -190,6 +201,7 @@ final class PetStore {
     #endif
 
     func endDemo() {
+        page = .pet
         demoPet = nil
         demoAsleep = false
         demoNights = 0

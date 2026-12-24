@@ -1,15 +1,15 @@
 import Foundation
 
 enum PetStage: Int, CaseIterable {
-    case egg, baby, kid, teen, grown
+    case baby, kid, teen, grown
 
     /// Growth needed to reach this stage. A good night is worth about 80 to 100.
-    var threshold: Int { [0, 100, 500, 1200, 2500][rawValue] }
-    var title: String { ["Egg", "Baby", "Kid", "Teen", "Grown-up"][rawValue] }
+    var threshold: Int { [0, 500, 1200, 2500][rawValue] }
+    var title: String { ["Baby", "Kid", "Teen", "Grown-up"][rawValue] }
     var next: PetStage? { PetStage(rawValue: rawValue + 1) }
 
     init(growth: Int) {
-        self = PetStage.allCases.last { growth >= $0.threshold } ?? .egg
+        self = PetStage.allCases.last { growth >= $0.threshold } ?? .baby
     }
 
     /// 0...1 progress towards the next stage.
@@ -41,6 +41,7 @@ struct Pet: Codable {
     var nights: [String: Night] = [:]
     /// Growth the user has already watched happen; the rest is revealed on the next open.
     var seenGrowth = 0
+    var tuckedUntil: Date?
 
     var growth: Int { nights.values.reduce(0) { $0 + $1.score } }
 
