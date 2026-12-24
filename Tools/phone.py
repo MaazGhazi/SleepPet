@@ -76,8 +76,15 @@ print(simctl("list", "pairs"))
 subprocess.run(["xcrun", "simctl", "pair_activate", pair_id])  # complains if it's already active
 for device in (phone, watch):
     simctl("bootstatus", device, "-b")
+wait_until_connected()
+
+# The watch app only accepts the iPhone app named here as its companion.
+companion = plistlib.loads((WATCH_APP / "Info.plist").read_bytes()).get("WKCompanionAppBundleIdentifier")
+print(f"Watch app's companion: {companion}")
+if companion != bundle_id(PHONE_APP):
+    sys.exit("The watch app isn't linked to the iPhone app")
+
 simctl("install", phone, PHONE_APP)
-simctl("install", watch, WATCH_APP)
 
 launch(phone, PHONE_APP, DOZY_SAMPLE_NIGHTS=20)
 time.sleep(15)  # the first launch is slow
@@ -89,22 +96,58 @@ launch(phone, PHONE_APP, DOZY_SAMPLE_NIGHTS=20, DOZY_SCROLL_TO_END=1)
 time.sleep(6)
 photo(phone, "1-history")
 
-wait_until_connected()
 launch(phone, PHONE_APP)
 time.sleep(6)
 photo(phone, "2-waiting")
 
-nights = None
-for attempt in range(3):  # Dozy sends its pet every time it opens
+
+
+def watch_app_installed():
+    return subprocess.run(["xcrun", "simctl", "get_app_container", watch, bundle_id(WATCH_APP)],
+                          capture_output=True).returncode == 0
+
+
+def try_sync():
+    """Dozy sends its pet every time it opens."""
+    launch(phone, PHONE_APP)
     launch(watch, WATCH_APP, DOZY_SEED_NIGHTS=SEEDED)
-    for _ in range(15):
-        nights = synced_nights(phone)
-        if nights:
-            break
+    for _ in range(12):
+        found = synced_nights(phone)
+        if found:
+            return found
         time.sleep(3)
+    return None
+
+
+# Simulators don't always tell the watch about an iPhone app installed this way, so try a few routes.
+def from_phone():
+    for _ in range(20):  # on real devices the iPhone installs the watch app by itself
+        if watch_app_installed():
+            return
+        time.sleep(3)
+    print("The iPhone didn't install the watch app by itself")
+    simctl("install", watch, WATCH_APP)
+
+
+def phone_again():
+    simctl("install", phone, PHONE_APP)
+
+
+def restart():
+    for device in (watch, phone):
+        simctl("shutdown", device)
+    for device in (phone, watch):
+        simctl("bootstatus", device, "-b")
+    wait_until_connected()
+
+
+nights = None
+for route in (from_phone, phone_again, restart):
+    route()
+    nights = try_sync()
+    print(f"Route {route.__name__}: {nights} nights")
     if nights:
         break
-    print(f"Nothing arrived on attempt {attempt + 1}")
 time.sleep(2)
 photo(phone, "3-synced")
 photo(watch, "4-watch")
@@ -112,6 +155,10 @@ for name, device in (("watch", watch), ("phone", phone)):
     print(f"--- {name} sync log")
     print(simctl("spawn", device, "log", "show", "--last", "10m", "--style", "compact",
                  "--predicate", 'subsystem == "com.dozysleeppet"'))
+    if not nights:
+        installs = simctl("spawn", device, "log", "show", "--last", "10m", "--style", "compact", "--predicate",
+                          'process == "appconduitd" AND eventMessage CONTAINS[c] "dozy"')
+        print(f"--- {name} companion install log", *installs.splitlines()[-25:], sep="\n")
 simctl("shutdown", watch)
 simctl("shutdown", phone)
 if nights != SEEDED - 1:
