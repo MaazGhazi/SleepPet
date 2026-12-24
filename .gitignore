@@ -4,3 +4,4 @@ DerivedData/
 *.zip
 build/
 screenshots/
+*.p8

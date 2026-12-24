@@ -36,6 +36,16 @@ To try it without your watch, pick any Apple Watch simulator instead. No Apple I
 
 **See it grow right away:** scroll to the last page and tap **Try a night**. This uses a pretend pet and leaves yours alone. It only appears in builds run from Xcode.
 
+## Install it without a Mac (TestFlight)
+
+GitHub's Mac can sign Dozy and send it to TestFlight. This needs the paid Apple Developer Program, an app record in App Store Connect, and three repository secrets under **Settings > Secrets and variables > Actions**:
+
+- `ASC_KEY_ID`: the ID of an App Store Connect API key with the Admin role
+- `ASC_ISSUER_ID`: the issuer ID shown above the list of keys
+- `ASC_KEY_P8`: the full text of the key's `.p8` file
+
+Then open **Actions > TestFlight > Run workflow**. Never put the key in the code or a chat.
+
 ## See it without a Mac
 
 Every code push builds Dozy on GitHub's Mac and photographs it in the watch simulator. Open the **Actions** tab, choose the latest run and download **screenshots** at the bottom.

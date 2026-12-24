@@ -32,15 +32,8 @@ jobs:
             -destination "generic/platform=iOS Simulator" \
             -derivedDataPath build \
             CODE_SIGN_IDENTITY=-
-      - name: Build release version
-        run: |
-          xcodebuild build \
-            -project SleepPet.xcodeproj \
-            -scheme Dozy \
-            -configuration Release \
-            -destination "generic/platform=iOS" \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO
+      - name: Package release version
+        run: Tools/archive.sh 1 "$RUNNER_TEMP/Dozy.xcarchive"
       - name: Test iPhone app and sync
         run: Tools/phone.py build/Build/Products screenshots/phone
       - name: Take screenshots

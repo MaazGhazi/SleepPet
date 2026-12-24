@@ -453,6 +453,7 @@
 				CODE_SIGN_ENTITLEMENTS = SleepPet/SleepPet.entitlements;
 				DEVELOPMENT_TEAM = 2D46D3MG2X;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your pet grows from the sleep your watch records. Your sleep times stay on your watch and iPhone.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Dozy only reads your sleep and never changes your Health data.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.dozysleeppet.k7q2x;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
@@ -476,6 +477,7 @@
 				CODE_SIGN_ENTITLEMENTS = SleepPet/SleepPet.entitlements;
 				DEVELOPMENT_TEAM = 2D46D3MG2X;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your pet grows from the sleep your watch records. Your sleep times stay on your watch and iPhone.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Dozy only reads your sleep and never changes your Health data.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.dozysleeppet.k7q2x;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
