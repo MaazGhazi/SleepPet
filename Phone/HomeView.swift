@@ -2,12 +2,14 @@ import SwiftUI
 
 struct HomeView: View {
     var store: PhoneStore
+    var friends: FriendsStore
 
     var body: some View {
         ScrollView {
             if let pet = store.pet {
                 VStack(spacing: 16) {
                     PetCard(pet: pet)
+                    FriendsCard(store: friends)
                     HistoryCard(pet: pet)
                     if let updated = store.updated {
                         Text("Updated from your watch \(updated.formatted(date: .abbreviated, time: .shortened))")

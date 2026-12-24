@@ -40,6 +40,12 @@ check(week.count == 7 && week.first!.date == at(3, 0) && week.last!.date == at(9
 check(week[2].night != nil && week[5].night != nil && week.filter { $0.night != nil }.count == 2, "history puts nights on the right days")
 check(week.averageAsleep == 25200, "missed nights don't lower the average")
 check(Pet(adopted: at(2, 9), calendar: cal).history(days: 7, now: at(9, 9), calendar: cal).averageAsleep == nil, "no average without data")
+var racer = Pet(adopted: at(1, 9), calendar: cal)
+for d in 1...20 { racer.record([String(format: "2026-03-%02d", d): Night(asleep: 28800, deep: 0, rem: 0)]) }
+let weekLength = 7 * 86400.0
+check(racer.points(from: at(2, 0), duration: weekLength, calendar: cal) == 700, "a full contest week is worth 700, across a clock change")
+let evening = at(9, 20), one = racer.points(from: evening, duration: weekLength, calendar: cal), two = racer.points(from: evening.addingTimeInterval(weekLength), duration: weekLength, calendar: cal)
+check(one == 700 && two == 400, "a contest starting in the evening never counts a night twice")
 var g = 0, line: [String] = []
 for night in 1...40 { let b = PetStage(growth: g); g += 85; let a = PetStage(growth: g); if a != b { line.append("\(a.title): night \(night)") } }
 print("pace at 85/night:", line.joined(separator: ", "))

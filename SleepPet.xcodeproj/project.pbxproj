@@ -13,11 +13,13 @@
 		211A49FEE1616C2209E6FDF2 /* HistoryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80FFD700591E18AA8DCC5DCC /* HistoryCard.swift */; };
 		239FCB022C550077CA7BE576 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A813F73C1AA1A8E5B591B0E /* History.swift */; };
 		2A8B0772993776919078A259 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F0346FDB7534875B51CF3000 /* PrivacyInfo.xcprivacy */; };
+		2BA257C4D22CA52B9F06B5FB /* Week.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BBEA5BF2EFBA45BDAAD86E2 /* Week.swift */; };
 		2C244E207543A5A4C1D4FF93 /* PhoneStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52472871600E41E1F2CA870 /* PhoneStore.swift */; };
 		2D7E47EC9AA3B4204624A997 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A733F04D3CD245A7BFC1665 /* HomeView.swift */; };
 		2F148DFA7B8A103DA1AF37F9 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A813F73C1AA1A8E5B591B0E /* History.swift */; };
 		31843A7DFA8F924E096C5787 /* Cozy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C5DC4A65CB337EB540C2F49 /* Cozy.swift */; };
 		3971D12B594E58B1A341BE9D /* Pet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 487922F6FFBBDD6EB34A0879 /* Pet.swift */; };
+		448901CFC35FC81FECACC8E1 /* FriendsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264A2C92B3519DA373A23BF0 /* FriendsStore.swift */; };
 		48FC653B20080180554C5FBA /* SettingsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD27FF20CE0C89CB41A54E2 /* SettingsPage.swift */; };
 		51F31DFAE747C60837441A10 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA07B4EC986B670BAE2B58E8 /* Assets.xcassets */; };
 		55D5246E65C76130B1E2E09E /* PetSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F760BDE2475C8261A469061 /* PetSync.swift */; };
@@ -27,6 +29,7 @@
 		6A7A25145D6139977D64C91F /* Sleep.swift in Sources */ = {isa = PBXBuildFile; fileRef = F16AD8280543E0AFC141FFFB /* Sleep.swift */; };
 		718B02E7D7FDF16B06FA8D3D /* Pet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 487922F6FFBBDD6EB34A0879 /* Pet.swift */; };
 		77F901FD60BDA88DED4B5023 /* PetArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F2B497D1527BD7F08EFA3A0 /* PetArt.swift */; };
+		7BF7F41BDC8FD45EBE85C0F7 /* FriendsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5012B1649F9A16F2A1FE0ABA /* FriendsCard.swift */; };
 		80674522B9DB595002DBBFE2 /* SleepPetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D6F05D5E2ECFFD03B70611 /* SleepPetApp.swift */; };
 		8338D7443873AC454B57341A /* PetArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F2B497D1527BD7F08EFA3A0 /* PetArt.swift */; };
 		87B8DB63C621AAA620CC5F56 /* Sleep.swift in Sources */ = {isa = PBXBuildFile; fileRef = F16AD8280543E0AFC141FFFB /* Sleep.swift */; };
@@ -66,8 +69,12 @@
 		03D6F05D5E2ECFFD03B70611 /* SleepPetApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SleepPetApp.swift; sourceTree = "<group>"; };
 		05E18C9EAE8DE063A40D63C8 /* PetPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetPage.swift; sourceTree = "<group>"; };
 		1C5DC4A65CB337EB540C2F49 /* Cozy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Cozy.swift; sourceTree = "<group>"; };
+		264A2C92B3519DA373A23BF0 /* FriendsStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FriendsStore.swift; sourceTree = "<group>"; };
+		2BBEA5BF2EFBA45BDAAD86E2 /* Week.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Week.swift; sourceTree = "<group>"; };
 		3F760BDE2475C8261A469061 /* PetSync.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetSync.swift; sourceTree = "<group>"; };
+		448EA4128BC805F6CF8DB273 /* Dozy.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Dozy.entitlements; sourceTree = "<group>"; };
 		487922F6FFBBDD6EB34A0879 /* Pet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Pet.swift; sourceTree = "<group>"; };
+		5012B1649F9A16F2A1FE0ABA /* FriendsCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FriendsCard.swift; sourceTree = "<group>"; };
 		6A733F04D3CD245A7BFC1665 /* HomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		6E24517497C33E50CD649206 /* PetView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetView.swift; sourceTree = "<group>"; };
 		6F2B497D1527BD7F08EFA3A0 /* PetArt.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetArt.swift; sourceTree = "<group>"; };
@@ -113,6 +120,7 @@
 				6F2B497D1527BD7F08EFA3A0 /* PetArt.swift */,
 				F16AD8280543E0AFC141FFFB /* Sleep.swift */,
 				8A813F73C1AA1A8E5B591B0E /* History.swift */,
+				2BBEA5BF2EFBA45BDAAD86E2 /* Week.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -144,6 +152,9 @@
 				6A733F04D3CD245A7BFC1665 /* HomeView.swift */,
 				BF1B7EE8CF99FDA8586A7BA8 /* PhoneApp.swift */,
 				E52472871600E41E1F2CA870 /* PhoneStore.swift */,
+				264A2C92B3519DA373A23BF0 /* FriendsStore.swift */,
+				5012B1649F9A16F2A1FE0ABA /* FriendsCard.swift */,
+				448EA4128BC805F6CF8DB273 /* Dozy.entitlements */,
 			);
 			name = Phone;
 			path = Phone;
@@ -306,6 +317,9 @@
 				2D7E47EC9AA3B4204624A997 /* HomeView.swift in Sources */,
 				9F93E9C13C0E69FE5F8F9F1D /* PhoneApp.swift in Sources */,
 				2C244E207543A5A4C1D4FF93 /* PhoneStore.swift in Sources */,
+				2BA257C4D22CA52B9F06B5FB /* Week.swift in Sources */,
+				448901CFC35FC81FECACC8E1 /* FriendsStore.swift in Sources */,
+				7BF7F41BDC8FD45EBE85C0F7 /* FriendsCard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -415,6 +429,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Phone/Dozy.entitlements;
 				DEVELOPMENT_TEAM = 2D46D3MG2X;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -437,7 +452,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = SleepPet/SleepPet.entitlements;
 				DEVELOPMENT_TEAM = 2D46D3MG2X;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your pet grows from the sleep your watch records. Your sleep data stays on your watch and iPhone.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your pet grows from the sleep your watch records. Your sleep times stay on your watch and iPhone.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.dozysleeppet.k7q2x;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
@@ -460,7 +475,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = SleepPet/SleepPet.entitlements;
 				DEVELOPMENT_TEAM = 2D46D3MG2X;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your pet grows from the sleep your watch records. Your sleep data stays on your watch and iPhone.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your pet grows from the sleep your watch records. Your sleep times stay on your watch and iPhone.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.dozysleeppet.k7q2x;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
@@ -480,6 +495,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Phone/Dozy.entitlements;
 				DEVELOPMENT_TEAM = 2D46D3MG2X;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

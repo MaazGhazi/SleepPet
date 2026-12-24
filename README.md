@@ -5,13 +5,19 @@ Your Apple Watch already records your sleep. Dozy reads it and turns each night 
 - **Growth:** up to 100 points a night. Reaching your sleep goal gives most of it; deep and REM sleep give the rest.
 - **Stages:** Baby, Kid, Teen, Grown-up. At about 85 points a night your baby is grown up around night 30.
 - **Kind by design:** a bad night means less growth. The pet never shrinks, gets sick or dies.
-- **Private:** sleep is read on the watch and copied only to your own iPhone. There is no server.
+- **Private:** sleep is read on the watch and copied only to your own iPhone. Dozy has no server. If you join Friends, Game Center gets your weekly points only.
 
 Tap your pet for a cuddle. Tuck it in under a blanket until 6 a.m. or wake it early. Both actions are just for fun and never affect sleep records.
 
 ## The iPhone app
 
 Dozy on the iPhone shows your pet, your last 7 or 30 nights and your average sleep. The watch is in charge: open Dozy there in the morning and the iPhone updates by itself. To install it, choose the **Dozy** scheme and your iPhone in Xcode, then press Run.
+
+### Friends
+
+Friends compare weekly growth points through Game Center. It's off until you tap Join, and only your Game Center name and points are shared. Points stop at the sleep goal, so oversleeping doesn't help.
+
+It needs the paid Apple Developer Program and a one-time setup in App Store Connect: create the app with the bundle ID `com.dozysleeppet.k7q2x`, then add a **recurring** Game Center leaderboard with ID `weekly_growth`, integer scores, high to low, best score, lasting and restarting every 7 days.
 
 ## Run it on your watch
 
