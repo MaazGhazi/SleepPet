@@ -33,6 +33,7 @@ struct SettingsPage: View {
             }
             .padding(8).foregroundStyle(Cozy.ink)
         }
+        .onAppear { name = store.pet.name }
     }
 
     private func adjust(_ delta: Double) -> some View {
