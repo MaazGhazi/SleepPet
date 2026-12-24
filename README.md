@@ -44,7 +44,7 @@ GitHub's Mac can sign Dozy and send it to TestFlight. This needs the paid Apple 
 - `ASC_ISSUER_ID`: the issuer ID shown above the list of keys
 - `ASC_KEY_P8`: the full text of the key's `.p8` file
 
-Then open **Actions > TestFlight > Run workflow**. Never put the key in the code or a chat.
+Run **Actions > Apple setup** to register the app IDs. Create the app in App Store Connect, then run it again to add the friends leaderboard. After that, run **Actions > TestFlight** for each new version. Never put the key in the code or a chat.
 
 ## See it without a Mac
 
