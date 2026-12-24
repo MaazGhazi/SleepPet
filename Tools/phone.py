@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Usage: phone.py <folder with the simulator builds> <output folder>
+
+Photographs the iPhone app, then checks that a pet travels from a watch simulator
+to its paired iPhone simulator. Needs a Mac with Xcode.
+"""
+import json
+import os
+import pathlib
+import plistlib
+import subprocess
+import sys
+import time
+
+products, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+out.mkdir(parents=True, exist_ok=True)
+PHONE_APP = products / "Debug-iphonesimulator/Dozy.app"
+WATCH_APP = PHONE_APP / "Watch/Dozy Watch App.app"
+SEEDED = 12  # nights asked for; the sample skips one of them
+
+
+def simctl(*args, env=None):
+    child = {f"SIMCTL_CHILD_{k}": str(v) for k, v in (env or {}).items()}
+    return subprocess.run(["xcrun", "simctl", *map(str, args)], check=True, text=True,
+                          stdout=subprocess.PIPE, env={**os.environ, **child}).stdout
+
+
+def bundle_id(app):
+    return plistlib.loads((app / "Info.plist").read_bytes())["CFBundleIdentifier"]
+
+
+def find_pair():
+    devices = {d["udid"]: d for group in json.loads(simctl("list", "devices", "available", "-j"))["devices"].values()
+               for d in group}
+    for pair in json.loads(simctl("list", "pairs", "-j"))["pairs"].values():
+        if pair["phone"]["udid"] in devices and pair["watch"]["udid"] in devices:
+            return pair["phone"]["udid"], pair["watch"]["udid"]
+    phone = [u for u, d in devices.items() if d["name"].startswith("iPhone")][-1]
+    watch = [u for u, d in devices.items() if d["name"].startswith("Apple Watch")][-1]
+    simctl("pair", watch, phone)
+    return phone, watch
+
+
+def launch(device, app, **env):
+    simctl("launch", "--terminate-running-process", device, bundle_id(app), env=env)
+
+
+def photo(device, name):
+    simctl("io", device, "screenshot", out / f"{name}.png")
+
+
+def synced_nights(phone):
+    container = pathlib.Path(simctl("get_app_container", phone, bundle_id(PHONE_APP), "data").strip())
+    saved = container / f"Library/Preferences/{bundle_id(PHONE_APP)}.plist"
+    if not saved.exists():
+        return None
+    pet = plistlib.loads(saved.read_bytes()).get("pet")
+    return len(json.loads(pet)["nights"]) if pet else None
+
+
+phone, watch = find_pair()
+for device in (phone, watch):
+    simctl("bootstatus", device, "-b")
+simctl("install", phone, PHONE_APP)
+simctl("install", watch, WATCH_APP)
+
+launch(phone, PHONE_APP, DOZY_SAMPLE_NIGHTS=20)
+time.sleep(15)  # the first launch is slow
+photo(phone, "1-week")
+launch(phone, PHONE_APP)
+time.sleep(6)
+photo(phone, "2-waiting")
+
+launch(watch, WATCH_APP, DOZY_SEED_NIGHTS=SEEDED)
+nights = None
+for _ in range(30):
+    nights = synced_nights(phone)
+    if nights:
+        break
+    time.sleep(3)
+time.sleep(2)
+photo(phone, "3-synced")
+photo(watch, "4-watch")
+simctl("shutdown", watch)
+simctl("shutdown", phone)
+if nights != SEEDED - 1:
+    sys.exit(f"Sync failed: expected {SEEDED - 1} nights on the iPhone, found {nights}")
+print(f"Sync works: {nights} nights arrived on the iPhone")

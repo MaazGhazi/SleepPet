@@ -7,18 +7,35 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0A4418ADEDD90D628AA878E2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F0346FDB7534875B51CF3000 /* PrivacyInfo.xcprivacy */; };
 		11852E16F5A35BBE809C940F /* Dozy Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 84FE3C585EFACFCC6D528DE2 /* Dozy Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		13BE41A8979F066ED8075E5F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FC07D584C5926824D89F58E8 /* Assets.xcassets */; };
+		211A49FEE1616C2209E6FDF2 /* HistoryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80FFD700591E18AA8DCC5DCC /* HistoryCard.swift */; };
+		239FCB022C550077CA7BE576 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A813F73C1AA1A8E5B591B0E /* History.swift */; };
+		2A8B0772993776919078A259 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F0346FDB7534875B51CF3000 /* PrivacyInfo.xcprivacy */; };
+		2C244E207543A5A4C1D4FF93 /* PhoneStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52472871600E41E1F2CA870 /* PhoneStore.swift */; };
+		2D7E47EC9AA3B4204624A997 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A733F04D3CD245A7BFC1665 /* HomeView.swift */; };
+		2F148DFA7B8A103DA1AF37F9 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A813F73C1AA1A8E5B591B0E /* History.swift */; };
+		31843A7DFA8F924E096C5787 /* Cozy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C5DC4A65CB337EB540C2F49 /* Cozy.swift */; };
+		3971D12B594E58B1A341BE9D /* Pet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 487922F6FFBBDD6EB34A0879 /* Pet.swift */; };
 		48FC653B20080180554C5FBA /* SettingsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD27FF20CE0C89CB41A54E2 /* SettingsPage.swift */; };
+		51F31DFAE747C60837441A10 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA07B4EC986B670BAE2B58E8 /* Assets.xcassets */; };
+		55D5246E65C76130B1E2E09E /* PetSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F760BDE2475C8261A469061 /* PetSync.swift */; };
 		59FCB6F23C935DD894A2D6E0 /* SleepReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06ABF5E028DED59B8A4D140 /* SleepReader.swift */; };
 		65372CB8894684E4AA410AA7 /* PetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E24517497C33E50CD649206 /* PetView.swift */; };
 		65DA12EE6768A5566197243A /* PetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FB09EBFE58EC5A5F4EBA3C6 /* PetStore.swift */; };
+		6A7A25145D6139977D64C91F /* Sleep.swift in Sources */ = {isa = PBXBuildFile; fileRef = F16AD8280543E0AFC141FFFB /* Sleep.swift */; };
 		718B02E7D7FDF16B06FA8D3D /* Pet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 487922F6FFBBDD6EB34A0879 /* Pet.swift */; };
+		77F901FD60BDA88DED4B5023 /* PetArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F2B497D1527BD7F08EFA3A0 /* PetArt.swift */; };
 		80674522B9DB595002DBBFE2 /* SleepPetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D6F05D5E2ECFFD03B70611 /* SleepPetApp.swift */; };
 		8338D7443873AC454B57341A /* PetArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F2B497D1527BD7F08EFA3A0 /* PetArt.swift */; };
 		87B8DB63C621AAA620CC5F56 /* Sleep.swift in Sources */ = {isa = PBXBuildFile; fileRef = F16AD8280543E0AFC141FFFB /* Sleep.swift */; };
+		9F93E9C13C0E69FE5F8F9F1D /* PhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF1B7EE8CF99FDA8586A7BA8 /* PhoneApp.swift */; };
+		A2D87273C47B27A3FF675D48 /* PetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E24517497C33E50CD649206 /* PetView.swift */; };
 		C26613901C77D05A0DCFBB64 /* PetPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E18C9EAE8DE063A40D63C8 /* PetPage.swift */; };
+		DF8A77A694BD3A83997D43FF /* Cozy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C5DC4A65CB337EB540C2F49 /* Cozy.swift */; };
 		E817E415E9F3D8C741E3D853 /* NightPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA3AA51C43939FE36CBF6A03 /* NightPage.swift */; };
+		F85052615E0B97BF1FEF2FF7 /* PetSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F760BDE2475C8261A469061 /* PetSync.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -48,22 +65,38 @@
 /* Begin PBXFileReference section */
 		03D6F05D5E2ECFFD03B70611 /* SleepPetApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SleepPetApp.swift; sourceTree = "<group>"; };
 		05E18C9EAE8DE063A40D63C8 /* PetPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetPage.swift; sourceTree = "<group>"; };
+		1C5DC4A65CB337EB540C2F49 /* Cozy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Cozy.swift; sourceTree = "<group>"; };
+		3F760BDE2475C8261A469061 /* PetSync.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetSync.swift; sourceTree = "<group>"; };
 		487922F6FFBBDD6EB34A0879 /* Pet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Pet.swift; sourceTree = "<group>"; };
+		6A733F04D3CD245A7BFC1665 /* HomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		6E24517497C33E50CD649206 /* PetView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetView.swift; sourceTree = "<group>"; };
 		6F2B497D1527BD7F08EFA3A0 /* PetArt.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetArt.swift; sourceTree = "<group>"; };
 		78BCD37E53B0CBFF89E3108F /* SleepPet.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SleepPet.entitlements; sourceTree = "<group>"; };
 		7FB09EBFE58EC5A5F4EBA3C6 /* PetStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetStore.swift; sourceTree = "<group>"; };
+		80FFD700591E18AA8DCC5DCC /* HistoryCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryCard.swift; sourceTree = "<group>"; };
 		84FE3C585EFACFCC6D528DE2 /* Dozy Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Dozy Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8A813F73C1AA1A8E5B591B0E /* History.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = History.swift; sourceTree = "<group>"; };
+		AA07B4EC986B670BAE2B58E8 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BF1B7EE8CF99FDA8586A7BA8 /* PhoneApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhoneApp.swift; sourceTree = "<group>"; };
 		DA3AA51C43939FE36CBF6A03 /* NightPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NightPage.swift; sourceTree = "<group>"; };
 		DAD27FF20CE0C89CB41A54E2 /* SettingsPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsPage.swift; sourceTree = "<group>"; };
 		DF0B30EF02AC65D44CEA8682 /* Dozy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dozy.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E06ABF5E028DED59B8A4D140 /* SleepReader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SleepReader.swift; sourceTree = "<group>"; };
+		E52472871600E41E1F2CA870 /* PhoneStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhoneStore.swift; sourceTree = "<group>"; };
+		F0346FDB7534875B51CF3000 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F16AD8280543E0AFC141FFFB /* Sleep.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Sleep.swift; sourceTree = "<group>"; };
 		FC07D584C5926824D89F58E8 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		4D45714F8041EABA196B5B95 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6D8E0D1F9162E2ED0F3BDEFC /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -79,6 +112,7 @@
 				487922F6FFBBDD6EB34A0879 /* Pet.swift */,
 				6F2B497D1527BD7F08EFA3A0 /* PetArt.swift */,
 				F16AD8280543E0AFC141FFFB /* Sleep.swift */,
+				8A813F73C1AA1A8E5B591B0E /* History.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -90,6 +124,7 @@
 				05E18C9EAE8DE063A40D63C8 /* PetPage.swift */,
 				6E24517497C33E50CD649206 /* PetView.swift */,
 				DAD27FF20CE0C89CB41A54E2 /* SettingsPage.swift */,
+				1C5DC4A65CB337EB540C2F49 /* Cozy.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -99,6 +134,19 @@
 			children = (
 			);
 			name = watchOS;
+			sourceTree = "<group>";
+		};
+		6657B912E3DFFB104854DC0D /* Phone */ = {
+			isa = PBXGroup;
+			children = (
+				AA07B4EC986B670BAE2B58E8 /* Assets.xcassets */,
+				80FFD700591E18AA8DCC5DCC /* HistoryCard.swift */,
+				6A733F04D3CD245A7BFC1665 /* HomeView.swift */,
+				BF1B7EE8CF99FDA8586A7BA8 /* PhoneApp.swift */,
+				E52472871600E41E1F2CA870 /* PhoneStore.swift */,
+			);
+			name = Phone;
+			path = Phone;
 			sourceTree = "<group>";
 		};
 		780C373785090D4A4C53C228 /* Frameworks */ = {
@@ -124,6 +172,7 @@
 				8457D4BEF0FAAA7F39B7DF69 /* Products */,
 				780C373785090D4A4C53C228 /* Frameworks */,
 				E9AB61E4C08A42BDD5ED802E /* SleepPet */,
+				6657B912E3DFFB104854DC0D /* Phone */,
 			);
 			sourceTree = "<group>";
 		};
@@ -137,6 +186,8 @@
 				03D6F05D5E2ECFFD03B70611 /* SleepPetApp.swift */,
 				E06ABF5E028DED59B8A4D140 /* SleepReader.swift */,
 				526D93B2C88283900CFDEF2E /* Views */,
+				3F760BDE2475C8261A469061 /* PetSync.swift */,
+				F0346FDB7534875B51CF3000 /* PrivacyInfo.xcprivacy */,
 			);
 			path = SleepPet;
 			sourceTree = "<group>";
@@ -165,6 +216,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 5695DB5C74A8219C168F91EC /* Build configuration list for PBXNativeTarget "Dozy" */;
 			buildPhases = (
+				0BF1C994AB067AF31ABA73E0 /* Sources */,
+				6D8E0D1F9162E2ED0F3BDEFC /* Frameworks */,
+				751BE82642BD4F17C2CA79A0 /* Resources */,
 				E64825F43BB5653D3783385B /* Embed Watch Content */,
 			);
 			buildRules = (
@@ -175,7 +229,7 @@
 			name = Dozy;
 			productName = Dozy;
 			productReference = DF0B30EF02AC65D44CEA8682 /* Dozy.app */;
-			productType = "com.apple.product-type.application.watchapp2-container";
+			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
@@ -216,17 +270,45 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		751BE82642BD4F17C2CA79A0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51F31DFAE747C60837441A10 /* Assets.xcassets in Resources */,
+				2A8B0772993776919078A259 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BEEB1929E0034F0BD0F34A2A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				13BE41A8979F066ED8075E5F /* Assets.xcassets in Resources */,
+				0A4418ADEDD90D628AA878E2 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		0BF1C994AB067AF31ABA73E0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3971D12B594E58B1A341BE9D /* Pet.swift in Sources */,
+				77F901FD60BDA88DED4B5023 /* PetArt.swift in Sources */,
+				6A7A25145D6139977D64C91F /* Sleep.swift in Sources */,
+				239FCB022C550077CA7BE576 /* History.swift in Sources */,
+				31843A7DFA8F924E096C5787 /* Cozy.swift in Sources */,
+				55D5246E65C76130B1E2E09E /* PetSync.swift in Sources */,
+				A2D87273C47B27A3FF675D48 /* PetView.swift in Sources */,
+				211A49FEE1616C2209E6FDF2 /* HistoryCard.swift in Sources */,
+				2D7E47EC9AA3B4204624A997 /* HomeView.swift in Sources */,
+				9F93E9C13C0E69FE5F8F9F1D /* PhoneApp.swift in Sources */,
+				2C244E207543A5A4C1D4FF93 /* PhoneStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F1BA0B14E2844B6C6F310EC5 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -241,6 +323,9 @@
 				C26613901C77D05A0DCFBB64 /* PetPage.swift in Sources */,
 				65372CB8894684E4AA410AA7 /* PetView.swift in Sources */,
 				48FC653B20080180554C5FBA /* SettingsPage.swift in Sources */,
+				2F148DFA7B8A103DA1AF37F9 /* History.swift in Sources */,
+				DF8A77A694BD3A83997D43FF /* Cozy.swift in Sources */,
+				F85052615E0B97BF1FEF2FF7 /* PetSync.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -311,6 +396,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Dozy;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -328,15 +414,17 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				DEVELOPMENT_TEAM = 2D46D3MG2X;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.dozysleeppet.k7q2x;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -349,9 +437,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = SleepPet/SleepPet.entitlements;
 				DEVELOPMENT_TEAM = 2D46D3MG2X;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your pet grows from the sleep your watch records. Your sleep data stays on your watch.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your pet grows from the sleep your watch records. Your sleep data stays on your watch and iPhone.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKWatchOnly = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.dozysleeppet.k7q2x;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.dozysleeppet.k7q2x.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -371,9 +460,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = SleepPet/SleepPet.entitlements;
 				DEVELOPMENT_TEAM = 2D46D3MG2X;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your pet grows from the sleep your watch records. Your sleep data stays on your watch.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Your pet grows from the sleep your watch records. Your sleep data stays on your watch and iPhone.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKWatchOnly = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.dozysleeppet.k7q2x;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.dozysleeppet.k7q2x.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -389,15 +479,18 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				DEVELOPMENT_TEAM = 2D46D3MG2X;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.dozysleeppet.k7q2x;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -450,12 +543,14 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Dozy;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};

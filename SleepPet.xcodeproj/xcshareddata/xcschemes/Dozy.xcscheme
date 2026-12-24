@@ -14,20 +14,6 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "3F2B1CD4A5E7024D17EE3F76"
-               BuildableName = "Dozy Watch App.app"
-               BlueprintName = "Dozy Watch App"
-               ReferencedContainer = "container:SleepPet.xcodeproj">
-            </BuildableReference>
-         </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
                BlueprintIdentifier = "563110437EC1D626879F562E"
                BuildableName = "Dozy.app"
                BlueprintName = "Dozy"
@@ -44,9 +30,9 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "3F2B1CD4A5E7024D17EE3F76"
-            BuildableName = "Dozy Watch App.app"
-            BlueprintName = "Dozy Watch App"
+            BlueprintIdentifier = "563110437EC1D626879F562E"
+            BuildableName = "Dozy.app"
+            BlueprintName = "Dozy"
             ReferencedContainer = "container:SleepPet.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
@@ -67,9 +53,9 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "3F2B1CD4A5E7024D17EE3F76"
-            BuildableName = "Dozy Watch App.app"
-            BlueprintName = "Dozy Watch App"
+            BlueprintIdentifier = "563110437EC1D626879F562E"
+            BuildableName = "Dozy.app"
+            BlueprintName = "Dozy"
             ReferencedContainer = "container:SleepPet.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -84,9 +70,9 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "3F2B1CD4A5E7024D17EE3F76"
-            BuildableName = "Dozy Watch App.app"
-            BlueprintName = "Dozy Watch App"
+            BlueprintIdentifier = "563110437EC1D626879F562E"
+            BuildableName = "Dozy.app"
+            BlueprintName = "Dozy"
             ReferencedContainer = "container:SleepPet.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

@@ -33,6 +33,13 @@ let round = try JSONDecoder().decode(Pet.self, from: JSONEncoder().encode(pet))
 check(round.growth == pet.growth && round.nights == pet.nights, "saving and loading keeps the pet")
 check(PetStage(growth: 0) == .baby && PetStage(growth: 499) == .baby && PetStage(growth: 500) == .kid && PetStage(growth: 99999) == .grown, "stage thresholds")
 check(PetMood(lastNight: nil) == .waiting, "no data means waiting")
+var tracked = Pet(adopted: at(2, 9), calendar: cal)
+tracked.record(["2026-03-05": Night(asleep: 21600, deep: 0, rem: 0), "2026-03-08": Night(asleep: 28800, deep: 0, rem: 0)])
+let week = tracked.history(days: 7, now: at(9, 9), calendar: cal)
+check(week.count == 7 && week.first!.date == at(3, 0) && week.last!.date == at(9, 0), "history covers seven days ending today, across a clock change")
+check(week[2].night != nil && week[5].night != nil && week.filter { $0.night != nil }.count == 2, "history puts nights on the right days")
+check(week.averageAsleep == 25200, "missed nights don't lower the average")
+check(Pet(adopted: at(2, 9), calendar: cal).history(days: 7, now: at(9, 9), calendar: cal).averageAsleep == nil, "no average without data")
 var g = 0, line: [String] = []
 for night in 1...40 { let b = PetStage(growth: g); g += 85; let a = PetStage(growth: g); if a != b { line.append("\(a.title): night \(night)") } }
 print("pace at 85/night:", line.joined(separator: ", "))

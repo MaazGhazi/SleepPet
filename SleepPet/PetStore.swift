@@ -20,6 +20,7 @@ final class PetStore {
     @ObservationIgnored private var isRefreshing = false
     @ObservationIgnored private var demoNights = 0
     private var demoAsleep = false
+    @ObservationIgnored private let sync = PetSync()
     private static let saveKey = "pet"
 
     init() {
@@ -32,6 +33,8 @@ final class PetStore {
         #if DEBUG
         applyScreenshotSettings()
         #endif
+        sync.start()
+        save()
     }
 
     var shown: Pet { demoPet ?? pet }
@@ -116,6 +119,7 @@ final class PetStore {
     private func save() {
         guard let data = try? JSONEncoder().encode(pet) else { return }
         UserDefaults.standard.set(data, forKey: Self.saveKey)
+        sync.send(data)
     }
 
     // MARK: Demo
@@ -138,6 +142,8 @@ final class PetStore {
     /// Tools/screenshots.sh uses these variables to open the app at a given age and screen.
     private func applyScreenshotSettings() {
         let environment = ProcessInfo.processInfo.environment
+        // Tools/phone.py replaces the simulator's pet with this one to test syncing.
+        if let count = environment["DOZY_SEED_NIGHTS"].flatMap(Int.init) { pet = .sample(nights: count) }
         guard let count = environment["DOZY_DEMO_NIGHTS"].flatMap(Int.init) else { return }
         var demo = Pet(adopted: .now, calendar: .current)
         addDemoNights(count, to: &demo)

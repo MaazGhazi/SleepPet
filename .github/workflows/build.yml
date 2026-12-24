@@ -16,25 +16,38 @@ concurrency:
 jobs:
   build:
     runs-on: macos-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Check growth rules
         run: |
           swiftc SleepPet/Core/*.swift Tools/checks/main.swift -o "$RUNNER_TEMP/checks"
           "$RUNNER_TEMP/checks"
-      - name: Build watch app
+      - name: Build iPhone and watch apps
         run: |
           xcodebuild -version
           xcodebuild build \
             -project SleepPet.xcodeproj \
-            -scheme "Dozy Watch App" \
-            -destination "generic/platform=watchOS Simulator" \
+            -scheme Dozy \
+            -destination "generic/platform=iOS Simulator" \
             -derivedDataPath build \
             CODE_SIGN_IDENTITY=-
+      - name: Build release version
+        run: |
+          xcodebuild build \
+            -project SleepPet.xcodeproj \
+            -scheme Dozy \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Test iPhone app and sync
+        run: Tools/phone.py build/Build/Products screenshots/phone
       - name: Take screenshots
+        if: success() || failure()
         run: Tools/screenshots.sh "build/Build/Products/Debug-watchsimulator/Dozy Watch App.app" screenshots
       - name: Film walkthrough
+        if: success() || failure()
         run: Tools/walkthrough.sh "build/Build/Products/Debug-watchsimulator/Dozy Watch App.app" screenshots/walkthrough
       - uses: actions/upload-artifact@v4
         if: always()

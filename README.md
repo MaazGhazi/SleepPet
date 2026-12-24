@@ -5,9 +5,13 @@ Your Apple Watch already records your sleep. Dozy reads it and turns each night 
 - **Growth:** up to 100 points a night. Reaching your sleep goal gives most of it; deep and REM sleep give the rest.
 - **Stages:** Baby, Kid, Teen, Grown-up. At about 85 points a night your baby is grown up around night 30.
 - **Kind by design:** a bad night means less growth. The pet never shrinks, gets sick or dies.
-- **Private:** sleep is read on the watch and never sent anywhere.
+- **Private:** sleep is read on the watch and copied only to your own iPhone. There is no server.
 
 Tap your pet for a cuddle. Tuck it in under a blanket until 6 a.m. or wake it early. Both actions are just for fun and never affect sleep records.
+
+## The iPhone app
+
+Dozy on the iPhone shows your pet, your last 7 or 30 nights and your average sleep. The watch is in charge: open Dozy there in the morning and the iPhone updates by itself. To install it, choose the **Dozy** scheme and your iPhone in Xcode, then press Run.
 
 ## Run it on your watch
 
@@ -42,5 +46,7 @@ Every code push builds Dozy on GitHub's Mac and photographs it in the watch simu
 - `SleepPet/Core`: growth rules and the pet's drawing, with no Apple-only code
 - `SleepPet/SleepReader.swift`: reads sleep from Apple Health
 - `SleepPet/PetStore.swift`: saves the pet and triggers the morning growth
-- `SleepPet/Views`: the three screens
-- `Tools/checks`: tests for the growth rules, run with `swiftc SleepPet/Core/*.swift Tools/checks/main.swift -o /tmp/checks && /tmp/checks`
+- `SleepPet/PetSync.swift`: copies the pet from the watch to the iPhone
+- `SleepPet/Views`: the three watch screens
+- `Phone`: the iPhone app
+- `Tools/checks`: tests for the growth rules and history, run with `swiftc SleepPet/Core/*.swift Tools/checks/main.swift -o /tmp/checks && /tmp/checks`
