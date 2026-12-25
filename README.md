@@ -3,7 +3,7 @@
 Your Apple Watch already records your sleep. Dozy reads it and turns each night into growth.
 
 - **Growth:** up to 100 points a night. Reaching your sleep goal gives most of it; deep and REM sleep give the rest.
-- **Stages:** Baby, Kid, Teen, Grown-up. At about 85 points a night your baby is grown up around night 30.
+- **Stages:** Baby, Kid, Teen, Grown-up. At about 85 points a night your baby is grown up around night 30. In between, it grows a little every night.
 - **Kind by design:** a bad night means less growth. The pet never shrinks, gets sick or dies.
 - **Private:** sleep is read on the watch and never sent anywhere.
 

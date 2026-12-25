@@ -33,33 +33,70 @@ let round = try JSONDecoder().decode(Pet.self, from: JSONEncoder().encode(pet))
 check(round.growth == pet.growth && round.nights == pet.nights, "saving and loading keeps the pet")
 check(PetStage(growth: 0) == .baby && PetStage(growth: 499) == .baby && PetStage(growth: 500) == .kid && PetStage(growth: 99999) == .grown, "stage thresholds")
 check(PetMood(lastNight: nil) == .waiting, "no data means waiting")
+// Nothing may be cut off, at any age or in any pose.
+var outside: [String] = []
+for growth in stride(from: 0.0, through: 2600, by: 20) {
+    for (tuck, cheer) in [(0.0, 0.0), (1, 0), (0, 1), (0, 1.3), (0.5, 0), (1.3, -0.3)] {
+        for shape in PetArt.shapes(growth: growth, mood: tuck > 0 ? .asleep : .radiant, tuck: tuck, cheer: cheer) {
+            let box: [Double] // left, top, right, bottom
+            switch shape.form {
+            case let .ellipse(c, rx, ry): box = [c.x - rx, c.y - ry, c.x + rx, c.y + ry]
+            case let .curves(points):
+                // Every point of each curve, sampled.
+                var xs: [Double] = [], ys: [Double] = []
+                for i in stride(from: 0, to: points.count - 1, by: 3) {
+                    for step in 0...10 {
+                        let t = Double(step) / 10, u = 1 - t
+                        let w = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]
+                        xs.append((0...3).reduce(0) { $0 + w[$1] * points[i + $1].x })
+                        ys.append((0...3).reduce(0) { $0 + w[$1] * points[i + $1].y })
+                    }
+                }
+                let half = shape.stroke == nil ? 0 : shape.width / 2
+                box = [xs.min()! - half, ys.min()! - half, xs.max()! + half, ys.max()! + half]
+            }
+            if box[0] < 0 || box[1] < 0 || box[2] > PetArt.width || box[3] > PetArt.height {
+                outside.append("growth \(Int(growth)) tuck \(tuck) cheer \(cheer): \(box.map { Int($0) })")
+            }
+        }
+    }
+}
+check(outside.isEmpty, "the pet always fits its frame \(outside.prefix(4))")
 var g = 0, line: [String] = []
 for night in 1...40 { let b = PetStage(growth: g); g += 85; let a = PetStage(growth: g); if a != b { line.append("\(a.title): night \(night)") } }
 print("pace at 85/night:", line.joined(separator: ", "))
 
 func svg(_ s: ArtShape) -> String {
     func c(_ v: UInt32?) -> String { v.map { String(format: "#%06X", $0) } ?? "none" }
-    let style = "fill=\"\(c(s.fill))\" stroke=\"\(c(s.stroke))\" stroke-width=\"\(s.width)\" opacity=\"\(s.opacity)\" stroke-linecap=\"round\" stroke-linejoin=\"round\""
+    func n(_ v: Double) -> String { String(format: "%.2f", v) }
+    let style = "fill=\"\(c(s.fill))\" stroke=\"\(c(s.stroke))\" stroke-width=\"\(n(s.width))\" opacity=\"\(s.opacity)\" stroke-linecap=\"round\" stroke-linejoin=\"round\""
     switch s.form {
-    case let .ellipse(cx, cy, rx, ry): return "<ellipse cx=\"\(cx)\" cy=\"\(cy)\" rx=\"\(rx)\" ry=\"\(ry)\" \(style)/>"
-    case let .path(steps):
-        let d = steps.map { step -> String in
-            switch step {
-            case let .move(x, y): return "M\(x) \(y)"
-            case let .line(x, y): return "L\(x) \(y)"
-            case let .quad(a, b, x, y): return "Q\(a) \(b) \(x) \(y)"
-            case .close: return "Z"
-            }
-        }.joined()
+    case let .ellipse(p, rx, ry): return "<ellipse cx=\"\(n(p.x))\" cy=\"\(n(p.y))\" rx=\"\(n(rx))\" ry=\"\(n(ry))\" \(style)/>"
+    case let .curves(points):
+        let d = points.enumerated().map { i, p in "\(i == 0 ? "M" : i % 3 == 1 ? "C" : " ")\(n(p.x)) \(n(p.y))" }.joined()
         return "<path d=\"\(d)\" \(style)/>"
     }
 }
-func pic(_ st: PetStage, _ m: PetMood, _ p: Double) -> String { "<svg viewBox=\"0 0 100 100\">" + PetArt.shapes(stage: st, mood: m, progress: p).map(svg).joined() + "</svg>" }
+func pic(_ growth: Double, _ mood: PetMood, tuck: Double = 0, cheer: Double = 0) -> String {
+    "<svg viewBox=\"0 0 \(PetArt.width) \(PetArt.height)\">" + PetArt.shapes(growth: growth, mood: mood, tuck: tuck, cheer: cheer).map(svg).joined() + "</svg>"
+}
 if CommandLine.arguments.count > 1 {
     let out = URL(fileURLWithPath: CommandLine.arguments[1])
-    let row1 = pic(.baby, .waiting, 0) + pic(.baby, .radiant, 0.8) + pic(.baby, .happy, 0) + pic(.kid, .happy, 0) + pic(.teen, .happy, 0) + pic(.grown, .happy, 0)
-    let row2 = pic(.baby, .asleep, 0) + pic(.kid, .radiant, 0) + pic(.kid, .drowsy, 0) + pic(.teen, .asleep, 0) + pic(.grown, .radiant, 0) + pic(.grown, .drowsy, 0)
-    try "<body style=\"margin:0;background:#000;width:1200px\"><style>svg{width:200px;height:200px}</style>\(row1)\(row2)".write(to: out.appendingPathComponent("sheet.html"), atomically: true, encoding: .utf8)
-    try "<body style=\"margin:0;background:linear-gradient(#1B1648,#4A3AA0);width:1024px;height:1024px;overflow:hidden\"><style>svg{width:1200px;height:1200px;margin:-150px -88px}</style>\(pic(.baby, .asleep, 0))".write(to: out.appendingPathComponent("icon.html"), atomically: true, encoding: .utf8)
+    let ages = [0.0, 500, 1200, 2500]
+    let rows = [ages.map { pic($0, .happy) }, [499.0, 1199, 2499, 2500].map { pic($0, .happy) },
+                ages.map { pic($0, .radiant) }, ages.map { pic($0, .radiant, cheer: 1) }, ages.map { pic($0, .drowsy) },
+                ages.map { pic($0, .asleep, tuck: 1) }, [0.02, 0.3, 0.6, 0.9].map { pic(0, .asleep, tuck: $0) }]
+    try "<body style=\"margin:0;background:#EEE6DC;width:1440px\"><style>svg{width:360px;height:187px;outline:1px solid #0001}</style>\(rows.joined().joined())"
+        .write(to: out.appendingPathComponent("sheet.html"), atomically: true, encoding: .utf8)
+    // The icon: Dozy asleep, with the blanket running off the edges.
+    func hex(_ v: UInt32) -> String { String(format: "#%06X", v) }
+    try """
+        <body style="margin:0;background:linear-gradient(#2B2349,#5B4B76);width:1024px;height:1024px;overflow:hidden;position:relative">
+        <style>svg{position:absolute}</style>
+        <svg width="1024" height="1024"><path d="M768 134A66 66 0 1 0 807 219A53 53 0 0 1 768 134Z" fill="\(hex(PetArt.gold))"/></svg>
+        <div style="position:absolute;left:-133px;top:154px;width:1290px;height:671px">\(pic(0, .asleep, tuck: 1))</div>
+        <svg width="1024" height="1024"><path d="M-40 704Q512 596 1064 704V1064H-40Z" fill="\(hex(PetArt.quilt))"/>
+        <path d="M-40 704Q512 596 1064 704" fill="none" stroke="\(hex(PetArt.cream))" stroke-width="68"/></svg>
+        """.write(to: out.appendingPathComponent("icon.html"), atomically: true, encoding: .utf8)
 }
 exit(failures == 0 ? 0 : 1)

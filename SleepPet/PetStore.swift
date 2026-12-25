@@ -146,6 +146,7 @@ final class PetStore {
         switch environment["DOZY_PAGE"] {
         case "night": page = .night
         case "settings": page = .settings
+        case "asleep": demoAsleep = true
         default: page = .pet
         }
         if environment["DOZY_TOUR"] != nil { Task { await tour() } }

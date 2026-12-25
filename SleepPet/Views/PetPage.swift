@@ -19,9 +19,9 @@ struct PetPage: View {
     @Environment(\.accessibilityReduceMotion) private var reduced
 
     var body: some View {
-        let stage = PetStage(growth: store.shown.seenGrowth)
-        let progress = stage.progress(growth: store.shown.seenGrowth)
+        let growth = store.shown.seenGrowth
         let asleep = store.tucked
+        let cheering = !asleep && (reacting || store.gained != nil)
         VStack(spacing: 2) {
             Text(store.shown.name)
                 .font(.system(.subheadline, design: .rounded).weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
@@ -31,26 +31,12 @@ struct PetPage: View {
                 WKInterfaceDevice.current().play(.click)
             } label: {
                 ZStack {
-                    PetView(stage: stage, mood: asleep ? .asleep : reacting || store.gained != nil ? .radiant : store.mood, progress: progress)
-                        .scaleEffect(stage == .baby ? 1.24 : 1.12)
+                    PetView(growth: growth, mood: asleep ? .asleep : cheering ? .radiant : store.mood, cheering: cheering)
                         .rotationEffect(.degrees(reacting && !reduced ? (cuddles.isMultiple(of: 2) ? -3 : 3) : 0))
                         .offset(y: reacting && !reduced ? -2 : 0)
                         .phaseAnimator([false, true]) { pet, inhale in
                             pet.scaleEffect(x: 1, y: inhale && !reduced ? 1.018 : 1, anchor: .bottom)
                         } animation: { _ in .easeInOut(duration: 3.0) }
-                    if asleep {
-                        GeometryReader { g in
-                            let h = g.size.height
-                            ZStack(alignment: .top) {
-                                Capsule().fill(Color(hex: 0x9E91D7))
-                                Capsule().fill(Cozy.lilac).frame(height: 7)
-                                Image(systemName: "moon.fill").font(.caption2).foregroundStyle(Cozy.paper).padding(.top, 8)
-                            }
-                            .frame(width: h * 1.1, height: h * 0.31)
-                            .position(x: g.size.width / 2, y: h * 0.85)
-                        }
-                        .transition(reduced ? .opacity : .move(edge: .bottom).combined(with: .opacity))
-                    }
                     if reacting || asleep || store.gained != nil {
                         Image(systemName: reacting ? "heart.fill" : asleep ? "zzz" : "sparkles")
                             .foregroundStyle(reacting ? Color(hex: 0xB97384) : Cozy.plum)
@@ -63,8 +49,8 @@ struct PetPage: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Pet \(store.shown.name)")
-            .accessibilityValue(asleep ? "Asleep" : stage.title)
-            .animation(reduced ? nil : .spring(duration: 0.65, bounce: 0.12), value: reacting)
+            .accessibilityValue(asleep ? "Asleep" : PetStage(growth: growth).title)
+            .animation(reduced ? nil : .spring(duration: 0.65, bounce: 0.35), value: reacting)
             .task(id: cuddles) {
                 guard reacting else { return }
                 do { try await Task.sleep(for: .seconds(1.4)) } catch { return }
