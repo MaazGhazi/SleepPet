@@ -22,6 +22,10 @@ struct PetPage: View {
         let growth = store.shown.seenGrowth
         let asleep = store.tucked
         let cheering = !asleep && (reacting || store.gained != nil)
+        let symbol: String? = reacting ? "heart.fill" : asleep ? "zzz" : store.gained != nil ? "sparkles" : nil
+        // Young ears go straight up when cheering, so then the symbol floats beside an arm instead.
+        let earsUp = cheering && growth < PetStage.teen.threshold
+        let spot = earsUp ? UnitPoint(x: 0.9, y: 0.6) : UnitPoint(x: 0.8, y: 0.12)
         VStack(spacing: 2) {
             Text(store.shown.name)
                 .font(.system(.subheadline, design: .rounded).weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
@@ -38,15 +42,13 @@ struct PetPage: View {
                     } animation: { _ in .easeInOut(duration: 3.0) }
                     .overlay {
                         GeometryReader { frame in
-                            ZStack {
-                                if reacting || asleep || store.gained != nil {
-                                    Image(systemName: reacting ? "heart.fill" : asleep ? "zzz" : "sparkles")
-                                        .foregroundStyle(reacting ? Color(hex: 0xB97384) : Cozy.plum)
-                                        .id(cuddles)
-                                        .transition(reduced ? .opacity : .scale.combined(with: .opacity))
-                                }
+                            if let symbol {
+                                Image(systemName: symbol)
+                                    .foregroundStyle(reacting ? Color(hex: 0xB97384) : Cozy.plum)
+                                    .position(x: frame.size.width * spot.x, y: frame.size.height * spot.y)
+                                    .id("\(symbol) \(cuddles)")
+                                    .transition(reduced ? .opacity : .scale(scale: 0, anchor: spot).combined(with: .opacity))
                             }
-                            .position(x: frame.size.width * 0.8, y: frame.size.height * 0.12)
                         }
                     }
                     .contentShape(Rectangle())
