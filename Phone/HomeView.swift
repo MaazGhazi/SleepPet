@@ -34,6 +34,8 @@ struct HomeView: View {
         .foregroundStyle(Cozy.ink)
         .frame(maxWidth: .infinity)
         .background(Cozy.paper.ignoresSafeArea())
+        // Reaches up behind the clock, so scrolled text doesn't show through it.
+        .safeAreaInset(edge: .top, spacing: 0) { Color.clear.frame(height: 0).background(Cozy.paper) }
     }
 
     /// Tools/phone.py uses this to photograph the end of the page.
