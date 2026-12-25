@@ -31,6 +31,8 @@ photograph() { # <folder> <simulator id>
   shot 4-kid 10 pet
   shot 5-teen 20 pet
   shot 6-grown 32 pet
+  shot 6-asleep 3 asleep
+  shot 6-grown-asleep 32 asleep
   shot 7-last-night 10 night
   shot 8-settings 10 settings
 

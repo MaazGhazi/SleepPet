@@ -20,7 +20,7 @@ struct HomeView: View {
                 .padding()
             } else {
                 VStack(spacing: 12) {
-                    PetView(stage: .baby, mood: .asleep, progress: 0).frame(height: 200)
+                    PetView(growth: 0, mood: .asleep).frame(height: 170)
                     Text("Waiting for your pet").font(.title2.bold())
                     Text("Open Dozy on your Apple Watch and your pet will appear here.")
                         .multilineTextAlignment(.center)
@@ -56,9 +56,8 @@ private struct PetCard: View {
         let asleep = (pet.tuckedUntil ?? .distantPast) > .now
 
         VStack(spacing: 10) {
-            PetView(stage: stage, mood: asleep ? .asleep : PetMood(lastNight: night),
-                    progress: stage.progress(growth: growth))
-                .frame(height: 190)
+            PetView(growth: growth, mood: asleep ? .asleep : PetMood(lastNight: night))
+                .frame(height: 170)
                 .accessibilityHidden(true)
             Text(pet.name).font(.largeTitle.bold())
             Text("\(stage.title) · \(pet.nights.count) \(pet.nights.count == 1 ? "night" : "nights")")
