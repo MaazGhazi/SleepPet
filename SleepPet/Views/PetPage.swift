@@ -30,22 +30,26 @@ struct PetPage: View {
                 reacting = true
                 WKInterfaceDevice.current().play(.click)
             } label: {
-                ZStack {
-                    PetView(growth: growth, mood: asleep ? .asleep : cheering ? .radiant : store.mood, cheering: cheering)
-                        .rotationEffect(.degrees(reacting && !reduced ? (cuddles.isMultiple(of: 2) ? -3 : 3) : 0))
-                        .offset(y: reacting && !reduced ? -2 : 0)
-                        .phaseAnimator([false, true]) { pet, inhale in
-                            pet.scaleEffect(x: 1, y: inhale && !reduced ? 1.018 : 1, anchor: .bottom)
-                        } animation: { _ in .easeInOut(duration: 3.0) }
-                    if reacting || asleep || store.gained != nil {
-                        Image(systemName: reacting ? "heart.fill" : asleep ? "zzz" : "sparkles")
-                            .foregroundStyle(reacting ? Color(hex: 0xB97384) : Cozy.plum)
-                            .id(cuddles)
-                            .transition(reduced ? .opacity : .scale.combined(with: .opacity))
-                            .offset(x: 45, y: -22)
+                PetView(growth: growth, mood: asleep ? .asleep : cheering ? .radiant : store.mood, cheering: cheering)
+                    .rotationEffect(.degrees(reacting && !reduced ? (cuddles.isMultiple(of: 2) ? -3 : 3) : 0))
+                    .offset(y: reacting && !reduced ? -2 : 0)
+                    .phaseAnimator([false, true]) { pet, inhale in
+                        pet.scaleEffect(x: 1, y: inhale && !reduced ? 1.018 : 1, anchor: .bottom)
+                    } animation: { _ in .easeInOut(duration: 3.0) }
+                    .overlay {
+                        GeometryReader { frame in
+                            ZStack {
+                                if reacting || asleep || store.gained != nil {
+                                    Image(systemName: reacting ? "heart.fill" : asleep ? "zzz" : "sparkles")
+                                        .foregroundStyle(reacting ? Color(hex: 0xB97384) : Cozy.plum)
+                                        .id(cuddles)
+                                        .transition(reduced ? .opacity : .scale.combined(with: .opacity))
+                                }
+                            }
+                            .position(x: frame.size.width * 0.8, y: frame.size.height * 0.12)
+                        }
                     }
-                }
-                .contentShape(Rectangle())
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Pet \(store.shown.name)")
@@ -72,6 +76,8 @@ struct PetPage: View {
             .buttonStyle(.plain).padding(.horizontal, 22)
         }
         .foregroundStyle(Cozy.ink)
-        .padding(.bottom, 4)
+        // The button sits in the curve at the bottom of the screen, which leaves the most room for the pet.
+        .padding(.bottom, 10)
+        .ignoresSafeArea(edges: .bottom)
     }
 }
