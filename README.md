@@ -1,5 +1,7 @@
 # Dozy: a watch pet that grows while you sleep
 
+![Dozy at every age, asleep, drowsy and happy](pet-preview.png)
+
 Your Apple Watch already records your sleep. Dozy reads it and turns each night into growth.
 
 - **Growth:** up to 100 points a night. Reaching your sleep goal gives most of it; deep and REM sleep give the rest.
