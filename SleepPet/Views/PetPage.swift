@@ -11,6 +11,10 @@ struct PetPage: View {
         let growth = store.shown.seenGrowth
         let asleep = store.tucked
         let cheering = !asleep && (reacting || store.gained != nil)
+        let symbol: String? = reacting ? "heart.fill" : asleep ? "zzz" : store.gained != nil ? "sparkles" : nil
+        // Young ears go straight up when cheering, so then the symbol floats beside an arm instead.
+        let earsUp = cheering && growth < PetStage.teen.threshold
+        let spot = earsUp ? UnitPoint(x: 0.9, y: 0.6) : UnitPoint(x: 0.8, y: 0.12)
         VStack(spacing: 2) {
             Text(store.shown.name)
                 .font(.system(.subheadline, design: .rounded).weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
@@ -19,22 +23,24 @@ struct PetPage: View {
                 reacting = true
                 WKInterfaceDevice.current().play(.click)
             } label: {
-                ZStack {
-                    PetView(growth: growth, mood: asleep ? .asleep : cheering ? .radiant : store.mood, cheering: cheering)
-                        .rotationEffect(.degrees(reacting && !reduced ? (cuddles.isMultiple(of: 2) ? -3 : 3) : 0))
-                        .offset(y: reacting && !reduced ? -2 : 0)
-                        .phaseAnimator([false, true]) { pet, inhale in
-                            pet.scaleEffect(x: 1, y: inhale && !reduced ? 1.018 : 1, anchor: .bottom)
-                        } animation: { _ in .easeInOut(duration: 3.0) }
-                    if reacting || asleep || store.gained != nil {
-                        Image(systemName: reacting ? "heart.fill" : asleep ? "zzz" : "sparkles")
-                            .foregroundStyle(reacting ? Color(hex: 0xB97384) : Cozy.plum)
-                            .id(cuddles)
-                            .transition(reduced ? .opacity : .scale.combined(with: .opacity))
-                            .offset(x: 45, y: -22)
+                PetView(growth: growth, mood: asleep ? .asleep : cheering ? .radiant : store.mood, cheering: cheering)
+                    .rotationEffect(.degrees(reacting && !reduced ? (cuddles.isMultiple(of: 2) ? -3 : 3) : 0))
+                    .offset(y: reacting && !reduced ? -2 : 0)
+                    .phaseAnimator([false, true]) { pet, inhale in
+                        pet.scaleEffect(x: 1, y: inhale && !reduced ? 1.018 : 1, anchor: .bottom)
+                    } animation: { _ in .easeInOut(duration: 3.0) }
+                    .overlay {
+                        GeometryReader { frame in
+                            if let symbol {
+                                Image(systemName: symbol)
+                                    .foregroundStyle(reacting ? Color(hex: 0xB97384) : Cozy.plum)
+                                    .position(x: frame.size.width * spot.x, y: frame.size.height * spot.y)
+                                    .id("\(symbol) \(cuddles)")
+                                    .transition(reduced ? .opacity : .scale(scale: 0, anchor: spot).combined(with: .opacity))
+                            }
+                        }
                     }
-                }
-                .contentShape(Rectangle())
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Pet \(store.shown.name)")
@@ -61,6 +67,8 @@ struct PetPage: View {
             .buttonStyle(.plain).padding(.horizontal, 22)
         }
         .foregroundStyle(Cozy.ink)
-        .padding(.bottom, 4)
+        // The button sits in the curve at the bottom of the screen, which leaves the most room for the pet.
+        .padding(.bottom, 10)
+        .ignoresSafeArea(edges: .bottom)
     }
 }
